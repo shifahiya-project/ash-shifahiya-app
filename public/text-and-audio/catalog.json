@@ -264,8 +264,8 @@
   {
     "lessonId": 26,
     "courseTitle": "Чтение",
-    "duration": 423.053,
-    "audioSrc": "./audio/reading-2/lesson-26.mp3?v=14a13ce5773f4a63",
+    "duration": 560.927,
+    "audioSrc": "./audio/reading-2/lesson-26.mp3?v=5b83086a215221ba",
     "textSrc": "./text/reading-2/lesson-26.json?v=78c7f52513c0b1a6",
     "courseId": 2
   },
@@ -304,40 +304,40 @@
   {
     "lessonId": 31,
     "courseTitle": "Чтение",
-    "duration": 318.768,
-    "audioSrc": "./audio/reading-2/lesson-31.mp3",
+    "duration": 280.033,
+    "audioSrc": "./audio/reading-2/lesson-31.mp3?v=05bc9c326dcf5ae5",
     "textSrc": "./text/reading-2/lesson-31.json?v=1ebfb68506d41e4c",
     "courseId": 2
   },
   {
     "lessonId": 32,
     "courseTitle": "Чтение",
-    "duration": 232.896,
-    "audioSrc": "./audio/reading-2/lesson-32.mp3",
+    "duration": 182.309,
+    "audioSrc": "./audio/reading-2/lesson-32.mp3?v=369a0ab4c1cfa359",
     "textSrc": "./text/reading-2/lesson-32.json?v=689ece30f880eb7b",
     "courseId": 2
   },
   {
     "lessonId": 33,
     "courseTitle": "Чтение",
-    "duration": 157.368,
-    "audioSrc": "./audio/reading-2/lesson-33.mp3",
+    "duration": 171.311,
+    "audioSrc": "./audio/reading-2/lesson-33.mp3?v=c53c73ce56f7f15b",
     "textSrc": "./text/reading-2/lesson-33.json?v=0847d6466f14e645",
     "courseId": 2
   },
   {
     "lessonId": 34,
     "courseTitle": "Чтение",
-    "duration": 396.576,
-    "audioSrc": "./audio/reading-2/lesson-34.mp3",
+    "duration": 429.767,
+    "audioSrc": "./audio/reading-2/lesson-34.mp3?v=8b5fcca85bf96db3",
     "textSrc": "./text/reading-2/lesson-34.json?v=3b9c60d9e9cd869a",
     "courseId": 2
   },
   {
     "lessonId": 35,
     "courseTitle": "Чтение",
-    "duration": 420.888,
-    "audioSrc": "./audio/reading-2/lesson-35.mp3",
+    "duration": 479.817,
+    "audioSrc": "./audio/reading-2/lesson-35.mp3?v=e82238996625dcf9",
     "textSrc": "./text/reading-2/lesson-35.json?v=2f494376bbf4b682",
     "courseId": 2
   },
