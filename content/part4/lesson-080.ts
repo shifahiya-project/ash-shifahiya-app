@@ -9,9 +9,9 @@ export const part4LessonEighty: TextCourseLesson = {
   arabicTitle: "",
   title: "Кыран, таматту‘ и особенности хаджа женщины",
   words: [
-    {"arabic":"أَنْعَمَ – يُنْعِمُ – إِنْعَامٌ","russian":"облагодетельствовать; даровать благо","kind":"verb","reviewLessonId":74,"reviewIndex":0,"source":{"id":"tfq-vocab-0561","contextId":"p-5210","contextKind":"pair","contextSourceId":5210,"oldLesson":74,"origin":"rechecked_previous"}},
+    {"arabic":"أَنْعَمَ – يُنْعِمُ","russian":"облагодетельствовать; даровать благо","kind":"verb","reviewLessonId":74,"reviewIndex":0,"source":{"id":"tfq-vocab-0561","contextId":"p-5210","contextKind":"pair","contextSourceId":5210,"oldLesson":74,"origin":"rechecked_previous"}},
     {"arabic":"أُنْمُلَةٌ","russian":"фаланга пальца","kind":"noun","reviewLessonId":74,"reviewIndex":1,"source":{"id":"tfq-vocab-0562","contextId":"p-5250","contextKind":"pair","contextSourceId":5250,"oldLesson":74,"origin":"rechecked_previous"}},
-    {"arabic":"اِسْتَيْسَرَ – يَسْتَيْسِرُ – اِسْتِيسَارٌ","russian":"становиться доступным или посильным","kind":"verb","reviewLessonId":75,"reviewIndex":1,"source":{"id":"tfq-vocab-0564","contextId":"p-5206","contextKind":"pair","contextSourceId":5206,"oldLesson":75,"origin":"rechecked_previous"}},
+    {"arabic":"اِسْتَيْسَرَ – يَسْتَيْسِرُ","russian":"становиться доступным или посильным","kind":"verb","reviewLessonId":75,"reviewIndex":1,"source":{"id":"tfq-vocab-0564","contextId":"p-5206","contextKind":"pair","contextSourceId":5206,"oldLesson":75,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"وَأَمَّا الْقَارِنُ فَحُكْمُهُ مَا ذَكَرْنَا فِي الْمُفْرِدِ بِالْحَجِّ، إِلَّا أَنَّهُ يُحْرِمُ بِالْحَجِّ وَالْعُمْرَةِ جَمِيعًا، ثُمَّ إِذَا أَتَى مَكَّةَ يَطُوفُ لِعُمْرَتِهِ وَيَسْعَى، ثُمَّ بَعْدَ ذَلِكَ يَطُوفُ وَيَسْعَى لِحَجَّتِهِ، وَيُقَدِّمُ أَفْعَالَ الْعُمْرَةِ عَلَى أَفْعَالِ الْحَجِّ.","russian":"К совершающему кыран относятся уже изложенные правила ифрада с несколькими отличиями. Он вступает в ихрам для хаджа и ‘умры одновременно. В Мекке он сначала совершает таваф и са‘й ‘умры, а затем таваф и са‘й хаджа. Обряды ‘умры предшествуют обрядам хаджа.","sourceId":"p-5190"},

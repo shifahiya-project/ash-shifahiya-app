@@ -11,7 +11,7 @@ export const part4LessonOneHundredTwo: TextCourseLesson = {
   words: [
     {"arabic":"بَاذِنْجَانٌ","russian":"баклажан","kind":"noun","reviewLessonId":96,"reviewIndex":0,"source":{"id":"tfq-vocab-0655","contextId":"p-6358","contextKind":"pair","contextSourceId":6358,"oldLesson":96,"origin":"rechecked_previous"}},
     {"arabic":"بَدْوٌ","russian":"появление; обнаружение признаков","kind":"noun","reviewLessonId":96,"reviewIndex":1,"source":{"id":"tfq-vocab-0656","contextId":"p-6334","contextKind":"pair","contextSourceId":6334,"oldLesson":96,"origin":"rechecked_previous"}},
-    {"arabic":"تَعَامَلَ – يَتَعَامَلُ – تَعَامُلٌ","russian":"вступать в сделки; практиковать во взаимных отношениях","kind":"verb","reviewLessonId":96,"reviewIndex":2,"source":{"id":"tfq-vocab-0657","contextId":"p-6338","contextKind":"pair","contextSourceId":6338,"oldLesson":96,"origin":"rechecked_previous"}},
+    {"arabic":"تَعَامَلَ – يَتَعَامَلُ","russian":"вступать в сделки; практиковать во взаимных отношениях","kind":"verb","reviewLessonId":96,"reviewIndex":2,"source":{"id":"tfq-vocab-0657","contextId":"p-6338","contextKind":"pair","contextSourceId":6338,"oldLesson":96,"origin":"rechecked_previous"}},
     {"arabic":"جَحْش","russian":"ослёнок","kind":"noun","reviewLessonId":96,"reviewIndex":3,"source":{"id":"tfq-vocab-0658","contextId":"p-6328","contextKind":"pair","contextSourceId":6328,"oldLesson":96,"origin":"rechecked_previous"}},
     {"arabic":"كُرَّاثٌ","russian":"лук-порей","kind":"noun","reviewLessonId":96,"reviewIndex":4,"source":{"id":"tfq-vocab-0659","contextId":"p-6358","contextKind":"pair","contextSourceId":6358,"oldLesson":96,"origin":"rechecked_previous"}},
   ],

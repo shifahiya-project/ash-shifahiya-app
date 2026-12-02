@@ -9,7 +9,7 @@ export const part4LessonSixtySeven: TextCourseLesson = {
   arabicTitle: "سُنَنُ الصَّوْمِ وَآدَابُهُ",
   title: "Сунны поста и его адабы",
   words: [
-    {"arabic":"اِكْتَحَلَ – يَكْتَحِلُ – اِكْتِحَالٌ","russian":"подводить глаза сурьмой","kind":"verb","reviewLessonId":61,"reviewIndex":0,"source":{"id":"tfq-vocab-0508","contextId":"p-4422","contextKind":"pair","contextSourceId":4422,"oldLesson":61,"origin":"rechecked_previous"}},
+    {"arabic":"اِكْتَحَلَ – يَكْتَحِلُ","russian":"подводить глаза сурьмой","kind":"verb","reviewLessonId":61,"reviewIndex":0,"source":{"id":"tfq-vocab-0508","contextId":"p-4422","contextKind":"pair","contextSourceId":4422,"oldLesson":61,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"سُنَنُ الصَّوْمِ وَآدَابُهُ","russian":"Сунны и правила поведения во время поста","sourceId":"h-67-0","heading":true,"headingLevel":2},

@@ -9,7 +9,7 @@ export const part4LessonFiftyEight: TextCourseLesson = {
   arabicTitle: "وَقْتُ الْوُجُوبِ",
   title: "Время и место выплаты садакат аль-фитр",
   words: [
-    {"arabic":"أَضَافَ – يُضِيفُ – إِضَافَةٌ","russian":"присоединять; относить или приписывать к","kind":"verb","reviewLessonId":52,"reviewIndex":0,"source":{"id":"tfq-vocab-0472","contextId":"p-3934","contextKind":"pair","contextSourceId":3934,"oldLesson":52,"origin":"rechecked_previous"}},
+    {"arabic":"أَضَافَ – يُضِيفُ","russian":"присоединять; относить или приписывать к","kind":"verb","reviewLessonId":52,"reviewIndex":0,"source":{"id":"tfq-vocab-0472","contextId":"p-3934","contextKind":"pair","contextSourceId":3934,"oldLesson":52,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"وَقْتُ الْوُجُوبِ","russian":"Момент возникновения обязанности","sourceId":"h-58-0","heading":true,"headingLevel":3},

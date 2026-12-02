@@ -10,9 +10,9 @@ export const part4LessonEightyOne: TextCourseLesson = {
   title: "Ихсар — задержание паломника",
   words: [
     {"arabic":"الْإِحْصَارُ","russian":"ихсар; препятствие, не позволяющее паломнику завершить обряды","kind":"term","reviewLessonId":75,"reviewIndex":0,"source":{"id":"tfq-vocab-0563","contextId":"p-5258","contextKind":"pair","contextSourceId":5258,"oldLesson":75,"origin":"rechecked_previous"}},
-    {"arabic":"حَلَّلَ – يُحَلِّلُ – تَحْلِيلٌ","russian":"выводить из состояния ихрама","kind":"verb","reviewLessonId":75,"reviewIndex":2,"source":{"id":"tfq-vocab-0565","contextId":"p-5274","contextKind":"pair","contextSourceId":5274,"oldLesson":75,"origin":"rechecked_previous"}},
-    {"arabic":"عَانَقَ – يُعَانِقُ – مُعَانَقَةٌ","russian":"обнимать","kind":"verb","reviewLessonId":75,"reviewIndex":3,"source":{"id":"tfq-vocab-0566","contextId":"p-5270","contextKind":"pair","contextSourceId":5270,"oldLesson":75,"origin":"rechecked_previous"}},
-    {"arabic":"وَاعَدَ – يُوَاعِدُ – مُوَاعَدَةٌ","russian":"договариваться о сроке; назначать встречу","kind":"verb","reviewLessonId":75,"reviewIndex":4,"source":{"id":"tfq-vocab-0567","contextId":"p-5312","contextKind":"pair","contextSourceId":5312,"oldLesson":75,"origin":"rechecked_previous"}},
+    {"arabic":"حَلَّلَ – يُحَلِّلُ","russian":"выводить из состояния ихрама","kind":"verb","reviewLessonId":75,"reviewIndex":2,"source":{"id":"tfq-vocab-0565","contextId":"p-5274","contextKind":"pair","contextSourceId":5274,"oldLesson":75,"origin":"rechecked_previous"}},
+    {"arabic":"عَانَقَ – يُعَانِقُ","russian":"обнимать","kind":"verb","reviewLessonId":75,"reviewIndex":3,"source":{"id":"tfq-vocab-0566","contextId":"p-5270","contextKind":"pair","contextSourceId":5270,"oldLesson":75,"origin":"rechecked_previous"}},
+    {"arabic":"وَاعَدَ – يُوَاعِدُ","russian":"договариваться о сроке; назначать встречу","kind":"verb","reviewLessonId":75,"reviewIndex":4,"source":{"id":"tfq-vocab-0567","contextId":"p-5312","contextKind":"pair","contextSourceId":5312,"oldLesson":75,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابٌ آخَرُ مِنَ الْحَجِّ","russian":"Другая глава о хадже","sourceId":"h-81-0","heading":true,"headingLevel":2},

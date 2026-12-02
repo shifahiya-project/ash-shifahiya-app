@@ -12,7 +12,7 @@ export const part4LessonTwenty: TextCourseLesson = {
     {"arabic":"اسْتِقْبَالُ الْقِبْلَةِ","russian":"обращение в сторону киблы","kind":"term","reviewLessonId":16,"reviewIndex":0,"source":{"id":"tfq-vocab-0222","contextId":"h-20-0","contextKind":"heading","contextSourceId":null,"oldLesson":16,"origin":"rechecked_previous"}},
     {"arabic":"صَلَاةُ الْخَوْفِ","russian":"молитва в состоянии опасности","kind":"term","reviewLessonId":16,"reviewIndex":1,"source":{"id":"tfq-vocab-0223","contextId":"p-1743","contextKind":"pair","contextSourceId":1743,"oldLesson":16,"origin":"rechecked_previous"}},
     {"arabic":"أَمَارَةٌ (أَمَارَاتٌ)","russian":"признак; указание, по которому определяют направление","kind":"noun","reviewLessonId":16,"reviewIndex":2,"source":{"id":"tfq-vocab-0224","contextId":"p-1731","contextKind":"pair","contextSourceId":1731,"oldLesson":16,"origin":"rechecked_previous"}},
-    {"arabic":"تَبَيَّنَ – يَتَبَيَّنُ – تَبَيُّنٌ","russian":"становиться ясным; выясняться","kind":"verb","reviewLessonId":16,"reviewIndex":3,"source":{"id":"tfq-vocab-0225","contextId":"p-1751","contextKind":"pair","contextSourceId":1751,"oldLesson":16,"origin":"rechecked_previous"}},
+    {"arabic":"تَبَيَّنَ – يَتَبَيَّنُ","russian":"становиться ясным; выясняться","kind":"verb","reviewLessonId":16,"reviewIndex":3,"source":{"id":"tfq-vocab-0225","contextId":"p-1751","contextKind":"pair","contextSourceId":1751,"oldLesson":16,"origin":"rechecked_previous"}},
     {"arabic":"يَسْرَةٌ","russian":"левая сторона; влево","kind":"noun","reviewLessonId":16,"reviewIndex":4,"source":{"id":"tfq-vocab-0226","contextId":"p-1759","contextKind":"pair","contextSourceId":1759,"oldLesson":16,"origin":"rechecked_previous"}},
   ],
   fragments: [

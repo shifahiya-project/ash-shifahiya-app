@@ -9,7 +9,7 @@ export const part4LessonOneHundredFifteen: TextCourseLesson = {
   arabicTitle: "",
   title: "Порядок возврата и доказывание дефекта",
   words: [
-    {"arabic":"اِخْتَصَرَ – يَخْتَصِرُ – اِخْتِصَارٌ","russian":"сокращать; излагать кратко","kind":"verb","reviewLessonId":108,"reviewIndex":0,"source":{"id":"tfq-vocab-0695","contextId":"p-6991","contextKind":"pair","contextSourceId":6991,"oldLesson":108,"origin":"rechecked_previous"}},
+    {"arabic":"اِخْتَصَرَ – يَخْتَصِرُ","russian":"сокращать; излагать кратко","kind":"verb","reviewLessonId":108,"reviewIndex":0,"source":{"id":"tfq-vocab-0695","contextId":"p-6991","contextKind":"pair","contextSourceId":6991,"oldLesson":108,"origin":"rechecked_previous"}},
     {"arabic":"بَتَاتٌ","russian":"окончательность; категоричность","kind":"noun","reviewLessonId":108,"reviewIndex":1,"source":{"id":"tfq-vocab-0696","contextId":"p-6983","contextKind":"pair","contextSourceId":6983,"oldLesson":108,"origin":"rechecked_previous"}},
     {"arabic":"نَخَّاسٌ","russian":"работорговец","kind":"noun","reviewLessonId":108,"reviewIndex":2,"source":{"id":"tfq-vocab-0697","contextId":"p-6993","contextKind":"pair","contextSourceId":6993,"oldLesson":108,"origin":"rechecked_previous"}},
     {"arabic":"نَكَلَ – يَنْكُلُ – نُكُولٌ","russian":"отказываться; уклоняться от клятвы","kind":"verb","reviewLessonId":108,"reviewIndex":3,"source":{"id":"tfq-vocab-0698","contextId":"p-6997","contextKind":"pair","contextSourceId":6997,"oldLesson":108,"origin":"rechecked_previous"}},

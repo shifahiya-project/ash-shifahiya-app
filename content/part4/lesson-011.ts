@@ -9,8 +9,8 @@ export const part4LessonEleven: TextCourseLesson = {
   arabicTitle: "بَابُ النَّجَاسَاتِ",
   title: "Виды нечистот",
   words: [
-    {"arabic":"أَبَانَ – يُبِينُ – إِبَانَةٌ","russian":"отделять; отсекать","kind":"verb","reviewLessonId":8,"reviewIndex":0,"source":{"id":"tfq-vocab-0107","contextId":"p-968","contextKind":"pair","contextSourceId":968,"oldLesson":8,"origin":"rechecked_previous"}},
-    {"arabic":"أَسْقَطَ – يُسْقِطُ – إِسْقَاطٌ","russian":"устранять; приводить к отпадению","kind":"verb","reviewLessonId":8,"reviewIndex":1,"source":{"id":"tfq-vocab-0108","contextId":"p-978","contextKind":"pair","contextSourceId":978,"oldLesson":8,"origin":"rechecked_previous"}},
+    {"arabic":"أَبَانَ – يُبِينُ","russian":"отделять; отсекать","kind":"verb","reviewLessonId":8,"reviewIndex":0,"source":{"id":"tfq-vocab-0107","contextId":"p-968","contextKind":"pair","contextSourceId":968,"oldLesson":8,"origin":"rechecked_previous"}},
+    {"arabic":"أَسْقَطَ – يُسْقِطُ","russian":"устранять; приводить к отпадению","kind":"verb","reviewLessonId":8,"reviewIndex":1,"source":{"id":"tfq-vocab-0108","contextId":"p-978","contextKind":"pair","contextSourceId":978,"oldLesson":8,"origin":"rechecked_previous"}},
     {"arabic":"خُرْء","russian":"кал; испражнения","kind":"noun","reviewLessonId":8,"reviewIndex":2,"source":{"id":"tfq-vocab-0109","contextId":"p-972","contextKind":"pair","contextSourceId":972,"oldLesson":8,"origin":"rechecked_previous"}},
     {"arabic":"خَرَّازٌ","russian":"сапожник; кожевник","kind":"noun","reviewLessonId":8,"reviewIndex":3,"source":{"id":"tfq-vocab-0110","contextId":"p-996","contextKind":"pair","contextSourceId":996,"oldLesson":8,"origin":"rechecked_previous"}},
     {"arabic":"رَوْثٌ","russian":"навоз; помёт","kind":"noun","reviewLessonId":8,"reviewIndex":4,"source":{"id":"tfq-vocab-0111","contextId":"p-968","contextKind":"pair","contextSourceId":968,"oldLesson":8,"origin":"rechecked_previous"}},

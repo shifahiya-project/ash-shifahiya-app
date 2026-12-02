@@ -9,7 +9,7 @@ export const part4LessonNinetyFive: TextCourseLesson = {
   arabicTitle: "بَابُ الشِّرَاءِ وَالْبَيْعِ",
   title: "Столп купли-продажи и договорные формулы",
   words: [
-    {"arabic":"اِبْتَاعَ – يَبْتَاعُ – اِبْتِيَاعٌ","russian":"покупать","kind":"verb","reviewLessonId":89,"reviewIndex":0,"source":{"id":"tfq-vocab-0629","contextId":"p-5962","contextKind":"pair","contextSourceId":5962,"oldLesson":89,"origin":"rechecked_previous"}},
+    {"arabic":"اِبْتَاعَ – يَبْتَاعُ","russian":"покупать","kind":"verb","reviewLessonId":89,"reviewIndex":0,"source":{"id":"tfq-vocab-0629","contextId":"p-5962","contextKind":"pair","contextSourceId":5962,"oldLesson":89,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابُ الشِّرَاءِ وَالْبَيْعِ","russian":"Глава о купле и продаже","sourceId":"h-95-0","heading":true,"headingLevel":2},

@@ -10,7 +10,7 @@ export const part4LessonTen: TextCourseLesson = {
   title: "Время таяммума, его нарушение и правовые последствия",
   words: [
     {"arabic":"الْقَعْدَةُ الْأَخِيرَةُ","russian":"последнее сидение в молитве","kind":"term","reviewLessonId":7,"reviewIndex":0,"source":{"id":"tfq-vocab-0094","contextId":"p-892","contextKind":"pair","contextSourceId":892,"oldLesson":7,"origin":"rechecked_previous"}},
-    {"arabic":"اِنْبَنَى – يَنْبَنِي – اِنْبِنَاءٌ","russian":"основываться; строиться на","kind":"verb","reviewLessonId":7,"reviewIndex":4,"source":{"id":"tfq-vocab-0098","contextId":"p-920","contextKind":"pair","contextSourceId":920,"oldLesson":7,"origin":"rechecked_previous"}},
+    {"arabic":"اِنْبَنَى – يَنْبَنِي","russian":"основываться; строиться на","kind":"verb","reviewLessonId":7,"reviewIndex":4,"source":{"id":"tfq-vocab-0098","contextId":"p-920","contextKind":"pair","contextSourceId":920,"oldLesson":7,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"وَأَمَّا وَقْتُ التَّيَمُّمِ فَنَقُولُ: اخْتَلَفَ الْعُلَمَاءُ فِي وَقْتِهِ، هَلْ وَقْتُهُ أَوَّلُ وَقْتِ الصَّلَاةِ أَوْ آخِرُهُ أَوْ وَسَطُهُ.","russian":"Что же до времени таяммума, то скажем: учёные разошлись относительно его времени — будет ли им начало времени молитвы, или его конец, или его середина.","sourceId":"p-864"},

@@ -11,7 +11,7 @@ export const part4LessonNinetyEight: TextCourseLesson = {
   words: [
     {"arabic":"تَسْلِيمُ الْمَبِيعِ","russian":"передача проданного товара","kind":"term","reviewLessonId":92,"reviewIndex":0,"source":{"id":"tfq-vocab-0640","contextId":"p-6093","contextKind":"pair","contextSourceId":6093,"oldLesson":92,"origin":"rechecked_previous"}},
     {"arabic":"قَبْضُ الْمَبِيعِ","russian":"получение товара во владение","kind":"term","reviewLessonId":92,"reviewIndex":1,"source":{"id":"tfq-vocab-0641","contextId":"p-6123","contextKind":"pair","contextSourceId":6123,"oldLesson":92,"origin":"rechecked_previous"}},
-    {"arabic":"اِتَّبَعَ – يَتَّبِعُ – اِتِّبَاعٌ","russian":"следовать; предъявлять требование вслед","kind":"verb","reviewLessonId":92,"reviewIndex":3,"source":{"id":"tfq-vocab-0643","contextId":"p-6115","contextKind":"pair","contextSourceId":6115,"oldLesson":92,"origin":"rechecked_previous"}},
+    {"arabic":"اِتَّبَعَ – يَتَّبِعُ","russian":"предъявлять требование к ответственному за ущерб","kind":"verb","reviewLessonId":92,"reviewIndex":3,"source":{"id":"tfq-vocab-0643","contextId":"p-6115","contextKind":"pair","contextSourceId":6115,"oldLesson":92,"origin":"rechecked_previous"}},
     {"arabic":"أَصالَةٌ","russian":"изначальное, самостоятельное основание права","kind":"term","reviewLessonId":92,"reviewIndex":4,"source":{"id":"tfq-vocab-0644","contextId":"p-6113","contextKind":"pair","contextSourceId":6113,"oldLesson":92,"origin":"rechecked_previous"}},
     {"arabic":"كَفَلَ – يَكْفُلُ – كَفَالَةٌ","russian":"поручаться; гарантировать","kind":"verb","reviewLessonId":92,"reviewIndex":7,"source":{"id":"tfq-vocab-0647","contextId":"p-6099","contextKind":"pair","contextSourceId":6099,"oldLesson":92,"origin":"rechecked_previous"}},
   ],

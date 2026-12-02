@@ -10,7 +10,7 @@ export const part4LessonOneHundredFiftyNine: TextCourseLesson = {
   title: "Отсутствие обязанности проживания и траура; сообщение об окончании идды",
   words: [
     {"arabic":"تَخْرِيجُ الْقَوْلِ","russian":"выведение и обоснование правовой позиции имама","kind":"term","reviewLessonId":145,"reviewIndex":0,"source":{"id":"tfq-vocab-0921","contextId":"p-9580","contextKind":"pair","contextSourceId":9580,"oldLesson":145,"origin":"rechecked_previous"}},
-    {"arabic":"بَوَّأَ – يُبَوِّئُ – تَبْوِئَةٌ","russian":"поселять; предоставлять отдельное жилище","kind":"verb","reviewLessonId":145,"reviewIndex":2,"source":{"id":"tfq-vocab-0923","contextId":"p-9552","contextKind":"pair","contextSourceId":9552,"oldLesson":145,"origin":"rechecked_previous"}},
+    {"arabic":"بَوَّأَ – يُبَوِّئُ","russian":"поселять; предоставлять отдельное жилище","kind":"verb","reviewLessonId":145,"reviewIndex":2,"source":{"id":"tfq-vocab-0923","contextId":"p-9552","contextKind":"pair","contextSourceId":9552,"oldLesson":145,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"[مَنْ لَا سُكْنَى عَلَيْهَا وَلَا إِحْدَادَ]","russian":"На ком нет ни обязанности жить в доме, ни траурного воздержания","sourceId":"h-159-0","heading":true,"headingLevel":3},

@@ -10,7 +10,7 @@ export const part4LessonFortyEight: TextCourseLesson = {
   title: "Имущество перед сборщиком: мусульманин",
   words: [
     {"arabic":"الْعَاشِرُ","russian":"сборщик десятины с проходящего имущества","kind":"term","reviewLessonId":42,"reviewIndex":0,"source":{"id":"tfq-vocab-0444","contextId":"h-48-0","contextKind":"heading","contextSourceId":null,"oldLesson":42,"origin":"rechecked_previous"}},
-    {"arabic":"اِتَّهَمَ – يَتَّهِمُ – اِتِّهَامٌ","russian":"подозревать; обвинять","kind":"verb","reviewLessonId":42,"reviewIndex":1,"source":{"id":"tfq-vocab-0445","contextId":"p-3460","contextKind":"pair","contextSourceId":3460,"oldLesson":42,"origin":"rechecked_previous"}},
+    {"arabic":"اِتَّهَمَ – يَتَّهِمُ","russian":"подозревать; обвинять","kind":"verb","reviewLessonId":42,"reviewIndex":1,"source":{"id":"tfq-vocab-0445","contextId":"p-3460","contextKind":"pair","contextSourceId":3460,"oldLesson":42,"origin":"rechecked_previous"}},
     {"arabic":"بَراءٌ","russian":"освобождение от обязанности или ответственности","kind":"masdar","reviewLessonId":42,"reviewIndex":2,"source":{"id":"tfq-vocab-0446","contextId":"p-3484","contextKind":"pair","contextSourceId":3484,"oldLesson":42,"origin":"rechecked_previous"}},
     {"arabic":"الْعَبْدُ الْمَأْذُونُ","russian":"раб, которому владелец разрешил торговые сделки","kind":"term","reviewLessonId":48,"reviewIndex":3,"source":{"id":"tfq-vocab-new-0024","contextId":"p-3470","contextKind":"pair","contextSourceId":3470,"oldLesson":null,"origin":"new_2026_update"}},
   ],

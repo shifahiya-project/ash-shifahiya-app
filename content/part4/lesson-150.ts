@@ -11,7 +11,7 @@ export const part4LessonOneHundredFifty: TextCourseLesson = {
   words: [
     {"arabic":"الْفُرْقَةُ بِاللِّعَانِ","russian":"расторжение брака вследствие ли‘ана","kind":"term","reviewLessonId":136,"reviewIndex":1,"source":{"id":"tfq-vocab-0860","contextId":"p-9032","contextKind":"pair","contextSourceId":9032,"oldLesson":136,"origin":"rechecked_previous"}},
     {"arabic":"الْمُتَلَاعِنَانِ","russian":"супруги, совершившие взаимный ли‘ан","kind":"term","reviewLessonId":136,"reviewIndex":2,"source":{"id":"tfq-vocab-0861","contextId":"p-9026","contextKind":"pair","contextSourceId":9026,"oldLesson":136,"origin":"rechecked_previous"}},
-    {"arabic":"أَقْبَلَ – يُقْبِلُ – إِقْبَالٌ","russian":"обращаться к кому-либо; поворачиваться лицом","kind":"verb","reviewLessonId":136,"reviewIndex":3,"source":{"id":"tfq-vocab-0862","contextId":"p-8988","contextKind":"pair","contextSourceId":8988,"oldLesson":136,"origin":"rechecked_previous"}},
+    {"arabic":"أَقْبَلَ – يُقْبِلُ","russian":"обращаться к кому-либо; поворачиваться лицом","kind":"verb","reviewLessonId":136,"reviewIndex":3,"source":{"id":"tfq-vocab-0862","contextId":"p-8988","contextKind":"pair","contextSourceId":8988,"oldLesson":136,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"[كَيْفِيَّةُ اللِّعَانِ]","russian":"Порядок совершения ли‘ана","sourceId":"h-150-0","heading":true,"headingLevel":3},

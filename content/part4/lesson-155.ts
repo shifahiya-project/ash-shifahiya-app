@@ -9,12 +9,12 @@ export const part4LessonOneHundredFiftyFive: TextCourseLesson = {
   arabicTitle: "[كَيْفِيَّةُ وُصُولِ اللَّبَنِ وَاخْتِلَاطُهُ]",
   title: "Попадание и смешивание молока; вскармливание после брака",
   words: [
-    {"arabic":"أَسْعَطَ – يُسْعِطُ – إِسْعَاطٌ","russian":"вводить молоко или лекарство через нос","kind":"verb","reviewLessonId":141,"reviewIndex":0,"source":{"id":"tfq-vocab-0887","contextId":"p-9302","contextKind":"pair","contextSourceId":9302,"oldLesson":141,"origin":"rechecked_previous"}},
+    {"arabic":"أَسْعَطَ – يُسْعِطُ","russian":"вводить молоко или лекарство через нос","kind":"verb","reviewLessonId":141,"reviewIndex":0,"source":{"id":"tfq-vocab-0887","contextId":"p-9302","contextKind":"pair","contextSourceId":9302,"oldLesson":141,"origin":"rechecked_previous"}},
     {"arabic":"اِعْتِدَاءٌ","russian":"противоправное действие, влекущее имущественную ответственность","kind":"term","reviewLessonId":141,"reviewIndex":1,"source":{"id":"tfq-vocab-0888","contextId":"p-9356","contextKind":"pair","contextSourceId":9356,"oldLesson":141,"origin":"rechecked_previous"}},
     {"arabic":"إِفْسَادُ النِّكَاحِ","russian":"создание причины, делающей существующий брак недействительным","kind":"term","reviewLessonId":141,"reviewIndex":2,"source":{"id":"tfq-vocab-0889","contextId":"p-9352","contextKind":"pair","contextSourceId":9352,"oldLesson":141,"origin":"rechecked_previous"}},
     {"arabic":"الرَّضَاعُ الطَّارِئُ عَلَى النِّكَاحِ","russian":"вскармливание, возникшее после заключения брака и делающее его запретным","kind":"term","reviewLessonId":141,"reviewIndex":4,"source":{"id":"tfq-vocab-0891","contextId":"p-9344","contextKind":"pair","contextSourceId":9344,"oldLesson":141,"origin":"rechecked_previous"}},
     {"arabic":"وَجُورٌ","russian":"вливание молока или лекарства непосредственно в рот","kind":"term","reviewLessonId":141,"reviewIndex":5,"source":{"id":"tfq-vocab-0892","contextId":"p-9302","contextKind":"pair","contextSourceId":9302,"oldLesson":141,"origin":"rechecked_previous"}},
-    {"arabic":"تَعَمَّدَ – يَتَعَمَّدُ – تَعَمُّدٌ","russian":"делать намеренно; умышленно совершать","kind":"verb","reviewLessonId":141,"reviewIndex":6,"source":{"id":"tfq-vocab-0893","contextId":"p-9352","contextKind":"pair","contextSourceId":9352,"oldLesson":141,"origin":"rechecked_previous"}},
+    {"arabic":"تَعَمَّدَ – يَتَعَمَّدُ","russian":"делать намеренно; умышленно совершать","kind":"verb","reviewLessonId":141,"reviewIndex":6,"source":{"id":"tfq-vocab-0893","contextId":"p-9352","contextKind":"pair","contextSourceId":9352,"oldLesson":141,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"[كَيْفِيَّةُ وُصُولِ اللَّبَنِ وَاخْتِلَاطُهُ]","russian":"Способ поступления молока и смешивание с другими веществами","sourceId":"h-155-0","heading":true,"headingLevel":3},

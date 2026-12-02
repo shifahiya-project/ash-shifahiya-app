@@ -9,8 +9,8 @@ export const part4LessonFortyThree: TextCourseLesson = {
   arabicTitle: "بَابُ زَكَاةِ السَّوَائِمِ",
   title: "Закят с пасущегося скота",
   words: [
-    {"arabic":"اِتَّقَى – يَتَّقِي – اِتِّقَاءٌ","russian":"остерегаться; бояться","kind":"verb","reviewLessonId":37,"reviewIndex":0,"source":{"id":"tfq-vocab-0406","contextId":"p-3056","contextKind":"pair","contextSourceId":3056,"oldLesson":37,"origin":"rechecked_previous"}},
-    {"arabic":"أَسَامَ – يُسِيمُ – إِسَامَةٌ","russian":"выпасать скот","kind":"verb","reviewLessonId":37,"reviewIndex":1,"source":{"id":"tfq-vocab-0407","contextId":"p-3043","contextKind":"pair","contextSourceId":3043,"oldLesson":37,"origin":"rechecked_previous"}},
+    {"arabic":"اِتَّقَى – يَتَّقِي","russian":"остерегаться; бояться","kind":"verb","reviewLessonId":37,"reviewIndex":0,"source":{"id":"tfq-vocab-0406","contextId":"p-3056","contextKind":"pair","contextSourceId":3056,"oldLesson":37,"origin":"rechecked_previous"}},
+    {"arabic":"أَسَامَ – يُسِيمُ","russian":"выпасать скот","kind":"verb","reviewLessonId":37,"reviewIndex":1,"source":{"id":"tfq-vocab-0407","contextId":"p-3043","contextKind":"pair","contextSourceId":3043,"oldLesson":37,"origin":"rechecked_previous"}},
     {"arabic":"تَبِيع","russian":"годовалый телёнок, принимаемый в качестве закята","kind":"term","reviewLessonId":37,"reviewIndex":3,"source":{"id":"tfq-vocab-0409","contextId":"p-3035","contextKind":"pair","contextSourceId":3035,"oldLesson":37,"origin":"rechecked_previous"}},
     {"arabic":"جَامُوسٌ","russian":"буйвол","kind":"noun","reviewLessonId":37,"reviewIndex":4,"source":{"id":"tfq-vocab-0410","contextId":"p-3045","contextKind":"pair","contextSourceId":3045,"oldLesson":37,"origin":"rechecked_previous"}},
     {"arabic":"حَواشِي","russian":"молодняк и приплод скота","kind":"noun","reviewLessonId":37,"reviewIndex":6,"source":{"id":"tfq-vocab-0412","contextId":"p-3056","contextKind":"pair","contextSourceId":3056,"oldLesson":37,"origin":"rechecked_previous"}},

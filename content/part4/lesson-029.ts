@@ -10,7 +10,7 @@ export const part4LessonTwentyNine: TextCourseLesson = {
   title: "Молитвы при затмении и испрашивания дождя",
   words: [
     {"arabic":"صَلَاةُ الِاسْتِسْقَاءِ","russian":"молитва об испрашивании дождя","kind":"term","reviewLessonId":23,"reviewIndex":0,"source":{"id":"tfq-vocab-0297","contextId":"h-29-15","contextKind":"heading","contextSourceId":null,"oldLesson":23,"origin":"rechecked_previous"}},
-    {"arabic":"اِسْتَسْقَى – يَسْتَسْقِي – اِسْتِسْقَاءٌ","russian":"просить о ниспослании дождя","kind":"verb","reviewLessonId":23,"reviewIndex":1,"source":{"id":"tfq-vocab-0298","contextId":"p-2293","contextKind":"pair","contextSourceId":2293,"oldLesson":23,"origin":"rechecked_previous"}},
+    {"arabic":"اِسْتَسْقَى – يَسْتَسْقِي","russian":"просить о ниспослании дождя","kind":"verb","reviewLessonId":23,"reviewIndex":1,"source":{"id":"tfq-vocab-0298","contextId":"p-2293","contextKind":"pair","contextSourceId":2293,"oldLesson":23,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابُ صَلَاةِ الْكُسُوفِ","russian":"Глава о молитве при затмении","sourceId":"h-29-0","heading":true,"headingLevel":2},

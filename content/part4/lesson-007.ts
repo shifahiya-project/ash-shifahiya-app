@@ -9,10 +9,10 @@ export const part4LessonSeven: TextCourseLesson = {
   arabicTitle: "بَابُ الْحَيْضِ",
   title: "Менструация, послеродовое кровотечение и истихада",
   words: [
-    {"arabic":"اِنْتَقَصَ – يَنْتَقِصُ – اِنْتِقَاصٌ","russian":"убывать; уменьшаться","kind":"verb","reviewLessonId":5,"reviewIndex":0,"source":{"id":"tfq-vocab-0079","contextId":"p-716","contextKind":"pair","contextSourceId":716,"oldLesson":5,"origin":"rechecked_previous"}},
+    {"arabic":"اِنْتَقَصَ – يَنْتَقِصُ","russian":"убывать; уменьшаться","kind":"verb","reviewLessonId":5,"reviewIndex":0,"source":{"id":"tfq-vocab-0079","contextId":"p-716","contextKind":"pair","contextSourceId":716,"oldLesson":5,"origin":"rechecked_previous"}},
     {"arabic":"رَجْعَةٌ","russian":"возвращение; возврат","kind":"masdar","reviewLessonId":5,"reviewIndex":1,"source":{"id":"tfq-vocab-0080","contextId":"p-732","contextKind":"pair","contextSourceId":732,"oldLesson":5,"origin":"rechecked_previous"}},
     {"arabic":"مُبْتَدَأَةٌ","russian":"начинающийся впервые; впервые столкнувшийся с состоянием","kind":"term","reviewLessonId":5,"reviewIndex":2,"source":{"id":"tfq-vocab-0081","contextId":"p-718","contextKind":"pair","contextSourceId":718,"oldLesson":5,"origin":"rechecked_previous"}},
-    {"arabic":"تَطَهَّرَ – يَتَطَهَّرُ – تَطَهُّرٌ","russian":"очищаться; приобретать ритуальную чистоту","kind":"verb","reviewLessonId":13,"reviewIndex":7,"source":{"id":"tfq-vocab-0193","contextId":"p-714","contextKind":"pair","contextSourceId":714,"oldLesson":13,"origin":"rechecked_previous"}},
+    {"arabic":"تَطَهَّرَ – يَتَطَهَّرُ","russian":"очищаться; приобретать ритуальную чистоту","kind":"verb","reviewLessonId":13,"reviewIndex":7,"source":{"id":"tfq-vocab-0193","contextId":"p-714","contextKind":"pair","contextSourceId":714,"oldLesson":13,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابُ الْحَيْضِ","russian":"Глава о менструации (хайд)","sourceId":"h-7-0","heading":true,"headingLevel":2},

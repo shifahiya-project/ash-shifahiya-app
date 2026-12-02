@@ -9,8 +9,8 @@ export const part4LessonTwentyEight: TextCourseLesson = {
   arabicTitle: "بَابُ صَلَاةِ الْخَوْفِ",
   title: "Молитва при опасности",
   words: [
-    {"arabic":"اِفْتَتَحَ – يَفْتَتِحُ – اِفْتِتَاحٌ","russian":"открывать; начинать","kind":"verb","reviewLessonId":22,"reviewIndex":0,"source":{"id":"tfq-vocab-0295","contextId":"p-2235","contextKind":"pair","contextSourceId":2235,"oldLesson":22,"origin":"rechecked_previous"}},
-    {"arabic":"تَنَصَّفَ – يَتَنَصَّفُ – تَنَصُّفٌ","russian":"сокращаться наполовину; делиться пополам","kind":"verb","reviewLessonId":142,"reviewIndex":7,"source":{"id":"tfq-vocab-0901","contextId":"p-2241","contextKind":"pair","contextSourceId":2241,"oldLesson":142,"origin":"rechecked_previous"}},
+    {"arabic":"اِفْتَتَحَ – يَفْتَتِحُ","russian":"открывать; начинать","kind":"verb","reviewLessonId":22,"reviewIndex":0,"source":{"id":"tfq-vocab-0295","contextId":"p-2235","contextKind":"pair","contextSourceId":2235,"oldLesson":22,"origin":"rechecked_previous"}},
+    {"arabic":"تَنَصَّفَ – يَتَنَصَّفُ","russian":"сокращаться наполовину; делиться пополам","kind":"verb","reviewLessonId":142,"reviewIndex":7,"source":{"id":"tfq-vocab-0901","contextId":"p-2241","contextKind":"pair","contextSourceId":2241,"oldLesson":142,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابُ صَلَاةِ الْخَوْفِ","russian":"Глава о молитве при опасности","sourceId":"h-28-0","heading":true,"headingLevel":2},
