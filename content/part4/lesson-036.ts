@@ -9,7 +9,7 @@ export const part4LessonThirtySix: TextCourseLesson = {
   arabicTitle: "بَابُ قَضَاءِ الْفَائِتَةِ",
   title: "Восполнение пропущенной молитвы",
   words: [
-    {"arabic":"تَضَيَّقَ – يَتَضَيَّقُ – تَضَيُّقٌ","russian":"сужаться; становиться стеснённым","kind":"verb","reviewLessonId":30,"reviewIndex":0,"source":{"id":"tfq-vocab-0321","contextId":"p-2663","contextKind":"pair","contextSourceId":2663,"oldLesson":30,"origin":"rechecked_previous"}},
+    {"arabic":"تَضَيَّقَ – يَتَضَيَّقُ","russian":"сужаться; становиться стеснённым","kind":"verb","reviewLessonId":30,"reviewIndex":0,"source":{"id":"tfq-vocab-0321","contextId":"p-2663","contextKind":"pair","contextSourceId":2663,"oldLesson":30,"origin":"rechecked_previous"}},
     {"arabic":"حَاضَ – يَحِيضُ – حَيْضٌ","russian":"менструировать","kind":"verb","reviewLessonId":30,"reviewIndex":1,"source":{"id":"tfq-vocab-0322","contextId":"p-2661","contextKind":"pair","contextSourceId":2661,"oldLesson":30,"origin":"rechecked_previous"}},
   ],
   fragments: [

@@ -9,7 +9,7 @@ export const part4LessonOneHundredTwenty: TextCourseLesson = {
   arabicTitle: "",
   title: "Истибра: основания, срок и правовые последствия",
   words: [
-    {"arabic":"اِسْتَبْرَأَ – يَسْتَبْرِئُ – اِسْتِبْرَاءٌ","russian":"выжидать срок истибра","kind":"verb","reviewLessonId":113,"reviewIndex":0,"source":{"id":"tfq-vocab-0718","contextId":"p-7218","contextKind":"pair","contextSourceId":7218,"oldLesson":113,"origin":"rechecked_previous"}},
+    {"arabic":"اِسْتَبْرَأَ – يَسْتَبْرِئُ","russian":"выжидать срок истибра","kind":"verb","reviewLessonId":113,"reviewIndex":0,"source":{"id":"tfq-vocab-0718","contextId":"p-7218","contextKind":"pair","contextSourceId":7218,"oldLesson":113,"origin":"rechecked_previous"}},
     {"arabic":"الْآيِسَةُ","russian":"женщина, достигшая возраста прекращения менструаций","kind":"term","reviewLessonId":120,"reviewIndex":1,"source":{"id":"tfq-vocab-0761","contextId":"p-7232","contextKind":"pair","contextSourceId":7232,"oldLesson":120,"origin":"rechecked_previous"}},
     {"arabic":"الْقُرْءُ","russian":"кур’; единица отсчёта идды, у ханафитов — менструация","kind":"term","reviewLessonId":120,"reviewIndex":10,"source":{"id":"tfq-vocab-0770","contextId":"p-7250","contextKind":"pair","contextSourceId":7250,"oldLesson":120,"origin":"rechecked_previous"}},
     {"arabic":"حَيْضَةٌ","russian":"одна менструация; один менструальный цикл","kind":"noun","reviewLessonId":120,"reviewIndex":13,"source":{"id":"tfq-vocab-0773","contextId":"p-7228","contextKind":"pair","contextSourceId":7228,"oldLesson":120,"origin":"rechecked_previous"}},

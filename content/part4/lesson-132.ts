@@ -12,7 +12,7 @@ export const part4LessonOneHundredThirtyTwo: TextCourseLesson = {
     {"arabic":"حَدُّ الْيَسَارِ","russian":"граница имущественной состоятельности, с которой связывается обязанность содержания","kind":"term","reviewLessonId":119,"reviewIndex":1,"source":{"id":"tfq-vocab-0754","contextId":"p-7973","contextKind":"pair","contextSourceId":7973,"oldLesson":119,"origin":"rechecked_previous"}},
     {"arabic":"دَانِقٌ (دَوَانِيقُ)","russian":"даник; одна шестая дирхема","kind":"noun","reviewLessonId":119,"reviewIndex":2,"source":{"id":"tfq-vocab-0755","contextId":"p-7977","contextKind":"pair","contextSourceId":7977,"oldLesson":119,"origin":"rechecked_previous"}},
     {"arabic":"زَمِنٌ (زَمْنَى)","russian":"хронически больной или увечный, неспособный самостоятельно зарабатывать","kind":"noun","reviewLessonId":119,"reviewIndex":3,"source":{"id":"tfq-vocab-0756","contextId":"p-7920","contextKind":"pair","contextSourceId":7920,"oldLesson":119,"origin":"rechecked_previous"}},
-    {"arabic":"اِتَّسَعَ – يَتَّسِعُ – اِتِّسَاعٌ","russian":"быть достаточным; хватать; расширяться","kind":"verb","reviewLessonId":119,"reviewIndex":6,"source":{"id":"tfq-vocab-0759","contextId":"p-7977","contextKind":"pair","contextSourceId":7977,"oldLesson":119,"origin":"rechecked_previous"}},
+    {"arabic":"اِتَّسَعَ – يَتَّسِعُ","russian":"быть достаточным; хватать; расширяться","kind":"verb","reviewLessonId":119,"reviewIndex":6,"source":{"id":"tfq-vocab-0759","contextId":"p-7977","contextKind":"pair","contextSourceId":7977,"oldLesson":119,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"وَأَمَّا نَفَقَةُ ذَوِي الْأَرْحَامِ فَنَقُولُ:","russian":"Содержание кровных родственников","sourceId":"h-132-0","heading":true,"headingLevel":3},

@@ -9,7 +9,7 @@ export const part4LessonSeventyFive: TextCourseLesson = {
   arabicTitle: "بَيَانُ الْإِحْرَامِ",
   title: "Сущность ихрама и тальбия",
   words: [
-    {"arabic":"جَلَّلَ – يُجَلِّلُ – تَجْلِيلٌ","russian":"покрывать тканью; облачать покрывалом","kind":"verb","reviewLessonId":69,"reviewIndex":0,"source":{"id":"tfq-vocab-0540","contextId":"p-4988","contextKind":"pair","contextSourceId":4988,"oldLesson":69,"origin":"rechecked_previous"}},
+    {"arabic":"جَلَّلَ – يُجَلِّلُ","russian":"покрывать тканью; облачать покрывалом","kind":"verb","reviewLessonId":69,"reviewIndex":0,"source":{"id":"tfq-vocab-0540","contextId":"p-4988","contextKind":"pair","contextSourceId":4988,"oldLesson":69,"origin":"rechecked_previous"}},
     {"arabic":"شِرَاكٌ","russian":"ремешок сандалии","kind":"noun","reviewLessonId":69,"reviewIndex":1,"source":{"id":"tfq-vocab-0541","contextId":"p-4980","contextKind":"pair","contextSourceId":4980,"oldLesson":69,"origin":"rechecked_previous"}},
     {"arabic":"مَزَادَةٌ","russian":"большой кожаный бурдюк","kind":"noun","reviewLessonId":69,"reviewIndex":2,"source":{"id":"tfq-vocab-0542","contextId":"p-4980","contextKind":"pair","contextSourceId":4980,"oldLesson":69,"origin":"rechecked_previous"}},
   ],

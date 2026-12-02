@@ -11,7 +11,7 @@ export const part4LessonTwentySix: TextCourseLesson = {
   words: [
     {"arabic":"إجَارَةٌ","russian":"иджара; договор найма или аренды","kind":"term","reviewLessonId":20,"reviewIndex":0,"source":{"id":"tfq-vocab-0284","contextId":"p-2115","contextKind":"pair","contextSourceId":2115,"oldLesson":20,"origin":"rechecked_previous"}},
     {"arabic":"إِعارَةٌ","russian":"и‘ара; передача вещи в безвозмездное пользование","kind":"term","reviewLessonId":20,"reviewIndex":1,"source":{"id":"tfq-vocab-0285","contextId":"p-2115","contextKind":"pair","contextSourceId":2115,"oldLesson":20,"origin":"rechecked_previous"}},
-    {"arabic":"أَعْذَرَ – يُعْذِرُ – إِعْذَارٌ","russian":"извинять; предоставлять оправдание","kind":"verb","reviewLessonId":20,"reviewIndex":2,"source":{"id":"tfq-vocab-0286","contextId":"p-2103","contextKind":"pair","contextSourceId":2103,"oldLesson":20,"origin":"rechecked_previous"}},
+    {"arabic":"أَعْذَرَ – يُعْذِرُ","russian":"извинять; предоставлять оправдание","kind":"verb","reviewLessonId":20,"reviewIndex":2,"source":{"id":"tfq-vocab-0286","contextId":"p-2103","contextKind":"pair","contextSourceId":2103,"oldLesson":20,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابُ صَلَاةِ الْجُمُعَةِ","russian":"Глава о пятничной молитве","sourceId":"h-26-0","heading":true,"headingLevel":2},

@@ -10,7 +10,6 @@ export const part4LessonNinetyOne: TextCourseLesson = {
   title: "Одиннадцатое условие и виды товаров, допускаемых в саляме",
   words: [
     {"arabic":"أَلْيَةٌ","russian":"курдючный жир; курдюк","kind":"noun","reviewLessonId":85,"reviewIndex":0,"source":{"id":"tfq-vocab-0606","contextId":"p-5714","contextKind":"pair","contextSourceId":5714,"oldLesson":85,"origin":"rechecked_previous"}},
-    {"arabic":"خَصِيٌّ","russian":"кастрированный самец","kind":"adjective","reviewLessonId":85,"reviewIndex":1,"source":{"id":"tfq-vocab-0607","contextId":"p-5718","contextKind":"pair","contextSourceId":5718,"oldLesson":85,"origin":"rechecked_previous"}},
     {"arabic":"رُقْعَةٌ","russian":"кусок; лоскут; участок","kind":"noun","reviewLessonId":85,"reviewIndex":2,"source":{"id":"tfq-vocab-0608","contextId":"p-5734","contextKind":"pair","contextSourceId":5734,"oldLesson":85,"origin":"rechecked_previous"}},
     {"arabic":"غِلَظ","russian":"толщина; грубость","kind":"noun","reviewLessonId":85,"reviewIndex":3,"source":{"id":"tfq-vocab-0609","contextId":"p-5706","contextKind":"pair","contextSourceId":5706,"oldLesson":85,"origin":"rechecked_previous"}},
     {"arabic":"فَحْلٌ","russian":"племенной самец; производитель","kind":"noun","reviewLessonId":85,"reviewIndex":4,"source":{"id":"tfq-vocab-0610","contextId":"p-5718","contextKind":"pair","contextSourceId":5718,"oldLesson":85,"origin":"rechecked_previous"}},

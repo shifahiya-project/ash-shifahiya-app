@@ -11,7 +11,7 @@ export const part4LessonNinetyThree: TextCourseLesson = {
   words: [
     {"arabic":"خِيَارُ الْعَيْبِ","russian":"хийар аль-‘айб; право выбора из-за дефекта товара","kind":"term","reviewLessonId":87,"reviewIndex":0,"source":{"id":"tfq-vocab-0622","contextId":"p-5872","contextKind":"pair","contextSourceId":5872,"oldLesson":87,"origin":"rechecked_previous"}},
     {"arabic":"إجَازَةٌ","russian":"одобрение; разрешение сделки","kind":"term","reviewLessonId":87,"reviewIndex":1,"source":{"id":"tfq-vocab-0623","contextId":"p-5836","contextKind":"pair","contextSourceId":5836,"oldLesson":87,"origin":"rechecked_previous"}},
-    {"arabic":"تَجَوَّزَ – يَتَجَوَّزُ – تَجَوُّزٌ","russian":"считать допустимым; допускать","kind":"verb","reviewLessonId":87,"reviewIndex":2,"source":{"id":"tfq-vocab-0624","contextId":"p-5838","contextKind":"pair","contextSourceId":5838,"oldLesson":87,"origin":"rechecked_previous"}},
+    {"arabic":"تَجَوَّزَ – يَتَجَوَّزُ","russian":"считать допустимым; допускать","kind":"verb","reviewLessonId":87,"reviewIndex":2,"source":{"id":"tfq-vocab-0624","contextId":"p-5838","contextKind":"pair","contextSourceId":5838,"oldLesson":87,"origin":"rechecked_previous"}},
     {"arabic":"خِيَارُ الرُّؤْيَةِ","russian":"хийар ар-ру’я; право отказаться после осмотра товара","kind":"term","reviewLessonId":91,"reviewIndex":0,"source":{"id":"tfq-vocab-0636","contextId":"p-5874","contextKind":"pair","contextSourceId":5874,"oldLesson":91,"origin":"rechecked_previous"}},
   ],
   fragments: [

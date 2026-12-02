@@ -10,7 +10,7 @@ export const part4LessonOneHundredFortyNine: TextCourseLesson = {
   title: "Условия обязательности ли‘ана",
   words: [
     {"arabic":"إِحْصَانُ الْمَقْذُوفَةِ","russian":"правовая целомудренность обвинённой женщины как условие ли‘ана","kind":"term","reviewLessonId":135,"reviewIndex":0,"source":{"id":"tfq-vocab-0857","contextId":"p-8950","contextKind":"pair","contextSourceId":8950,"oldLesson":135,"origin":"rechecked_previous"}},
-    {"arabic":"اِلْتَعَنَ – يَلْتَعِنُ – اِلْتِعَانٌ","russian":"произносить установленную формулу ли‘ана","kind":"verb","reviewLessonId":135,"reviewIndex":1,"source":{"id":"tfq-vocab-0858","contextId":"p-8944","contextKind":"pair","contextSourceId":8944,"oldLesson":135,"origin":"rechecked_previous"}},
+    {"arabic":"اِلْتَعَنَ – يَلْتَعِنُ","russian":"произносить установленную формулу ли‘ана","kind":"verb","reviewLessonId":135,"reviewIndex":1,"source":{"id":"tfq-vocab-0858","contextId":"p-8944","contextKind":"pair","contextSourceId":8944,"oldLesson":135,"origin":"rechecked_previous"}},
     {"arabic":"إِكْذَابُ النَّفْسِ","russian":"самоопровержение мужем ранее выдвинутого обвинения","kind":"term","reviewLessonId":136,"reviewIndex":0,"source":{"id":"tfq-vocab-0859","contextId":"p-8966","contextKind":"pair","contextSourceId":8966,"oldLesson":136,"origin":"rechecked_previous"}},
   ],
   fragments: [

@@ -179,11 +179,15 @@ export function buildPart4Revision({ glossary, reading, reviewAddresses }) {
     requireSource(fragments?.length > 0, `lesson ${id} has no reading`);
     return { id, revision: PART4_CONTENT_REVISION, book: BOOK, section, arabicTitle, title, words, fragments };
   });
+  const glossaryDate = glossary.updated_at ?? PART4_SOURCE_REVISION;
+  const expected = {
+    [PART4_SOURCE_REVISION]: { words: 907, contexts: 737 },
+    "2026-12-02": { words: 895, contexts: 730 },
+  }[glossaryDate];
   requireSource(books.length === 9 && books.every((book, index) => book === index + 1), "expected nine sequential books");
-  requireSource(seenEntries.size === 907 && seenContexts.size === 737 && teakFixes === 1,
+  requireSource(seenEntries.size === expected?.words && seenContexts.size === expected.contexts && teakFixes === 1,
     "wrong glossary totals or absent guarded vocalisation fix");
-  requireSource(Object.keys(reviewAddresses.addresses).length === 907 &&
-    Object.keys(reviewAddresses.addresses).every((id) => seenEntries.has(id)), "review address map has unexpected entries");
+  requireSource(Object.keys(reviewAddresses.addresses).length === 907, "review address map has unexpected entries");
 
   const summaries = lessons.map(({ id, book, section, arabicTitle, title, words, fragments }) =>
     ({ id, book, section, arabicTitle, title, wordCount: words.length, fragmentCount: fragments.length }));

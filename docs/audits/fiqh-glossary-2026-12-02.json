@@ -1,0 +1,388 @@
+{
+  "sourceDate": "2026-12-02",
+  "sourceSha256": "b483f8ae537718901238ddff94129aa5dff75e93141c33adb3485fa9613d8368",
+  "entries": 895,
+  "contexts": 730,
+  "wordlessLessons": [
+    35,
+    56,
+    61,
+    65,
+    86,
+    100,
+    101,
+    103,
+    105,
+    107,
+    108,
+    111,
+    121,
+    140
+  ],
+  "changedLessons": {
+    "1": {
+      "wordCount": 12,
+      "glossarySha256": "a96e1edd1085412a815df778d9305c1a2b6195011c346dd872e78de19221deb9"
+    },
+    "2": {
+      "wordCount": 16,
+      "glossarySha256": "8593e1b260010d3486d4124dc77f6d9036a715db071882e1a20a063d55b564e2"
+    },
+    "3": {
+      "wordCount": 13,
+      "glossarySha256": "b9831e8af7d3428f0e280f3f73dad65c803c4c229d7f456b00cf102e5a841ba6"
+    },
+    "4": {
+      "wordCount": 7,
+      "glossarySha256": "f62e928135828da9a9b78eef1e4382afd898598abf80e695fae2a49b472fe814"
+    },
+    "5": {
+      "wordCount": 14,
+      "glossarySha256": "be75de667af70957b99e57f25d12f56f212f173685173db949df88efab6b49cf"
+    },
+    "6": {
+      "wordCount": 3,
+      "glossarySha256": "0251a1365d02c5401271ee6ad48aea44b3f742527dc7b486e88505088e1131f7"
+    },
+    "7": {
+      "wordCount": 4,
+      "glossarySha256": "f42b85d8e66a5083f234b7b35d814302ced3bce50e28a537cc805a6afb51f583"
+    },
+    "8": {
+      "wordCount": 12,
+      "glossarySha256": "2e60cc9b285e146f7d13c699abfcdc0c71e0d5d3998b2d8204b9caef455bc638"
+    },
+    "9": {
+      "wordCount": 8,
+      "glossarySha256": "4d9bfdb1d05e416fdbe1e1660c7f6f0d2207f5d37cb81b28bcf2e2b1e8094605"
+    },
+    "10": {
+      "wordCount": 2,
+      "glossarySha256": "5895cdfc024a9c71c8cd21f745df695e606bfd0617e5baa946d785d3aaae2de8"
+    },
+    "11": {
+      "wordCount": 9,
+      "glossarySha256": "68169132d72b63ea9acb09d86d2b975a87fb0d645d076fc72109697f6e575aa0"
+    },
+    "12": {
+      "wordCount": 11,
+      "glossarySha256": "68bb501515c90165bb33dadb3e7b897279f1d96de63a998cb75e6d2b3aa028d6"
+    },
+    "14": {
+      "wordCount": 23,
+      "glossarySha256": "e27a61ff57b49d68c1c510dff45c6023a3954be9df678113099b7e60e5d36eff"
+    },
+    "15": {
+      "wordCount": 13,
+      "glossarySha256": "fceb84034fc45426e77eb6d026ade2f7f02d5991ad2159a90f677fe94d938955"
+    },
+    "16": {
+      "wordCount": 13,
+      "glossarySha256": "a5e977cdcfcc772c797e0c15ad2e4ac2771a5cc6772bff01a9b99f8563490454"
+    },
+    "17": {
+      "wordCount": 11,
+      "glossarySha256": "1e031267464d49f7163851e489cc6ed70ed20116ba13b7b1202c8111c36e6fa2"
+    },
+    "18": {
+      "wordCount": 9,
+      "glossarySha256": "bcb0f53ac18ceea5deb2be9396e2477eb9296312aabe55303a1afc98690722d0"
+    },
+    "19": {
+      "wordCount": 9,
+      "glossarySha256": "04c16d9f222c1383b5a27073372022a5b66ce99be50c097a7c509d3121d66640"
+    },
+    "20": {
+      "wordCount": 5,
+      "glossarySha256": "c8761855c34c5166eb60527fad8fc4a35f77b9497ede6bda7e9f045bc5a6d22d"
+    },
+    "21": {
+      "wordCount": 7,
+      "glossarySha256": "f9cf1e62dbcd57ab573a2821026fe366030cee3aed330a0f4e0b40de0315e40f"
+    },
+    "22": {
+      "wordCount": 5,
+      "glossarySha256": "3369f6154e18122e9f1f229a9f862e10a644b8f517fd9640f32d2c1c98fe0cd1"
+    },
+    "23": {
+      "wordCount": 14,
+      "glossarySha256": "d9f43a4fe4c980a81fe18f73e13e9ebab118b7c2fa7a1dbc3625352dfbdf09e3"
+    },
+    "24": {
+      "wordCount": 20,
+      "glossarySha256": "865b9438299912e89dc95162365da64f6f3cac1c0fd2c2838f41718f36547795"
+    },
+    "25": {
+      "wordCount": 8,
+      "glossarySha256": "c7657215d859ae000aa40f129c7a8231b219e3a7c9bd9aea00fb3b6b449676f3"
+    },
+    "26": {
+      "wordCount": 3,
+      "glossarySha256": "6dd2b0f92baff877ad102bf9ac176bd0441aa9ef41a289532091a2f55aee15cf"
+    },
+    "27": {
+      "wordCount": 5,
+      "glossarySha256": "2def6629763e359b3c63cc2cfc4dedf5b89e808ed3f1a1ac59dae662d39578ca"
+    },
+    "28": {
+      "wordCount": 2,
+      "glossarySha256": "3353dc7ba24d832d3754265a87980b928b5f192c310b243d75a678daa2c51d78"
+    },
+    "29": {
+      "wordCount": 2,
+      "glossarySha256": "c395fcdae15b94de6a1875cc02083ab6462d95df043331d9eee77945808096a4"
+    },
+    "30": {
+      "wordCount": 2,
+      "glossarySha256": "13dd286e3a9630aef7512feab21c488e8e0b71e662c60d1a95c3088e22d8b0d2"
+    },
+    "32": {
+      "wordCount": 5,
+      "glossarySha256": "b477a563af16cd4d9dce79bff451472166a208014f1117539c148658227a1822"
+    },
+    "34": {
+      "wordCount": 9,
+      "glossarySha256": "b373f21d4a94ca3eeb9cfee4fd80e2b21bcf66b85c4e0f440a55dd5e376601b8"
+    },
+    "36": {
+      "wordCount": 2,
+      "glossarySha256": "98050c8af5802169c7265becb111058892fb4fb93b286d9468551113efc4cb3e"
+    },
+    "38": {
+      "wordCount": 32,
+      "glossarySha256": "7bab8ce987dddc55a3e0adba852e0f0233ca487f13af60a7ac398638a4c367de"
+    },
+    "39": {
+      "wordCount": 8,
+      "glossarySha256": "055bb9e479acbdb7b98b0fc44125251d0ef93812b445962a9b7b3c95b79411cd"
+    },
+    "40": {
+      "wordCount": 15,
+      "glossarySha256": "37252c02fd9e2c06db291ace68b4598db2c5259024019a3e02dba0766ff63e15"
+    },
+    "41": {
+      "wordCount": 10,
+      "glossarySha256": "6ee9d58d55794caf95cf6b90395ff1a5c79e42000e6e02443ad2ea83aa8e8022"
+    },
+    "42": {
+      "wordCount": 22,
+      "glossarySha256": "b82250f2622c1f3d4c45e5d7021e93a34bf2a42c406141b2c543a96d962db77f"
+    },
+    "43": {
+      "wordCount": 12,
+      "glossarySha256": "ea30921124a6f7750f18ba92bc55de0e7e0964a595cefa61ac3181cf43d8cbea"
+    },
+    "45": {
+      "wordCount": 10,
+      "glossarySha256": "0738bdc5378472cbf1e19e56b5bb6d0d910e083ce91b7b55d30fff467ed0efbe"
+    },
+    "48": {
+      "wordCount": 4,
+      "glossarySha256": "9b049a599c3c5b8947768676292ebca149b26c1a1b68be66c9e3efc55132fbfb"
+    },
+    "50": {
+      "wordCount": 5,
+      "glossarySha256": "3c723f49512d28a85150f697e47dd7b0c7a39de3d82c95b68781dffdd0b650ac"
+    },
+    "54": {
+      "wordCount": 2,
+      "glossarySha256": "54f9386b66c0a5896759dfca6025830503f48db2396c453353f155c28399081c"
+    },
+    "55": {
+      "wordCount": 1,
+      "glossarySha256": "656ded49bf592b9814e4ccc74222d068eb890d1fac7f49f173662bfaa7c22af3"
+    },
+    "58": {
+      "wordCount": 1,
+      "glossarySha256": "986ad0ab1f5cc8654235be3f137fcb98aa4c738647640d465132fa07c9e82927"
+    },
+    "60": {
+      "wordCount": 7,
+      "glossarySha256": "56519099c7797b6373a1daa1b9bec7c6e8040e8534b7992188d07a08865a601d"
+    },
+    "62": {
+      "wordCount": 3,
+      "glossarySha256": "23290c3b413ecc982708ee1883cea907055dccf59bde02e1cf39e7c3776c11b8"
+    },
+    "63": {
+      "wordCount": 13,
+      "glossarySha256": "e132a83b5112403556914b97912fc2d61cdf0f2288e3faaf2f106f62dde9967e"
+    },
+    "66": {
+      "wordCount": 2,
+      "glossarySha256": "355909e3dfb897980e1d53111346f7913ee6210b5f675fe3bf26f2cecc51cff0"
+    },
+    "67": {
+      "wordCount": 1,
+      "glossarySha256": "3d9b942910e25c4b5bc1f6969e100b802bb9412235de807c74e93347222dc5fd"
+    },
+    "68": {
+      "wordCount": 3,
+      "glossarySha256": "5d2f012b2aa87ff6f26274c67442582574293ab293b9beb5fd2594531520d369"
+    },
+    "74": {
+      "wordCount": 6,
+      "glossarySha256": "9ca842437885f5376f5f577f085602f2bc72fee5086799e9c351fb0de1006f9e"
+    },
+    "75": {
+      "wordCount": 3,
+      "glossarySha256": "8fc969f0075365eaf64c91c684f3096533587468ece7fc4f54b717e2655b42f6"
+    },
+    "76": {
+      "wordCount": 8,
+      "glossarySha256": "e42d1f3fc64cdfdec67ee94b9df583bc719824a707d072ae7c46e53f2b9c0c01"
+    },
+    "78": {
+      "wordCount": 3,
+      "glossarySha256": "a2c42501b28d3946213305a47a58f9f1a0f0be9a31c901a1fa4ea444ccdf5c6a"
+    },
+    "80": {
+      "wordCount": 3,
+      "glossarySha256": "46bc3840f5e5f4de85ce0c086d05406c849c20903da0096a4839326c656b4958"
+    },
+    "81": {
+      "wordCount": 4,
+      "glossarySha256": "0709470833749ae0ca453895a59c74d0913e9723b78dbada493ad81a96b05435"
+    },
+    "82": {
+      "wordCount": 5,
+      "glossarySha256": "e8bfca634fad63f7eb4db7a634748365c4ca39ca278286f055550010bd75576f"
+    },
+    "83": {
+      "wordCount": 7,
+      "glossarySha256": "f62dc84975b27be0aa914bf9a8b42872e0ae684538589db2f0e60f7a36dc6294"
+    },
+    "84": {
+      "wordCount": 6,
+      "glossarySha256": "118d840389cfe2f7665a3e0386b3ef761c14c5dcdc9cc9b2c3245ddc2504f4e2"
+    },
+    "87": {
+      "wordCount": 10,
+      "glossarySha256": "3327fe007887863bdf94f48e8ddb81800fcdd94d3ee58930e3e2877ecdac5719"
+    },
+    "91": {
+      "wordCount": 7,
+      "glossarySha256": "a960b05adb15d6e4ffa90811c4a82b505df8044eaeccb0b5dffa9b881ece097d"
+    },
+    "92": {
+      "wordCount": 10,
+      "glossarySha256": "38279288bd4bfde1b12d0a6d501b4c7f0532c1313e9c502d4ba33e485c8128d5"
+    },
+    "93": {
+      "wordCount": 4,
+      "glossarySha256": "53a8b24eea32f981cf008ad40de7af886a74d56f80ac85ef13284ff20de28314"
+    },
+    "95": {
+      "wordCount": 1,
+      "glossarySha256": "8b97898f8f6ee87e6eda888ecc88acc87dec08e9634d7d4ce74aa966950d98a7"
+    },
+    "98": {
+      "wordCount": 5,
+      "glossarySha256": "763dd0dc5b8c18d390bca0bb8db933b274636ba452a6a76adffcbc621482f053"
+    },
+    "102": {
+      "wordCount": 5,
+      "glossarySha256": "a9c42fd6448c69782dc86487d75240d6dee2c75ebb8533a8f006b5accc266200"
+    },
+    "106": {
+      "wordCount": 8,
+      "glossarySha256": "ec9edc761b41c4683ae2460168c4c257cc9451f2817493d1ed4f3166d6fc3dd9"
+    },
+    "109": {
+      "wordCount": 4,
+      "glossarySha256": "144c5f9cf8488cb54f76251d9c6b71dc9432d99f34e07c0e547310427d28bbae"
+    },
+    "113": {
+      "wordCount": 2,
+      "glossarySha256": "b6dc45c63c741fae4ccd9e1d6b2fe2ac82957f58e13b308e661c23f38747f87e"
+    },
+    "115": {
+      "wordCount": 4,
+      "glossarySha256": "1933c77bd3cdae2299328769a163954b4e66aaf54b5f5de2541b7fbf6d8f6a02"
+    },
+    "119": {
+      "wordCount": 1,
+      "glossarySha256": "57f9aa30637b40bece002e586162c79df52cca78d682ae66982b6a8dc7f7011f"
+    },
+    "120": {
+      "wordCount": 5,
+      "glossarySha256": "4e14227478c877909155e4b8c944f1fdb0d59f2ce7efdaa5413767294cb6af75"
+    },
+    "122": {
+      "wordCount": 7,
+      "glossarySha256": "d6bcebf9abc9d26e1128138e0663840f8c694b518f6e1bed61f4045ee662b36e"
+    },
+    "123": {
+      "wordCount": 8,
+      "glossarySha256": "fe5e7d7dbe6b88de3387e0e02a56a5153f4fe0cbc23ea0a9223d9f6e4cf1dc61"
+    },
+    "128": {
+      "wordCount": 10,
+      "glossarySha256": "0a371d0fe7ecdbea79cf76ef164019469bff60f89e3d0724496cd62058f7570b"
+    },
+    "129": {
+      "wordCount": 4,
+      "glossarySha256": "65dfaeb0fcd08ce8adac41314b8e9a1fc8033df00559f66033ff25395965173a"
+    },
+    "130": {
+      "wordCount": 12,
+      "glossarySha256": "6872b7a630c75ed325a85a7bb8cda5e58cc874e13af26ea37fd1aa94f49b6758"
+    },
+    "132": {
+      "wordCount": 4,
+      "glossarySha256": "bea4570bc9e658211eec8a2cccf2638a5e11f3f27dec43eedd4219bfe80fc510"
+    },
+    "134": {
+      "wordCount": 10,
+      "glossarySha256": "b90abe96f7e9e2e42e239caa26b3229977cfab2fcf7cf6cad926ef1b2a9a0466"
+    },
+    "135": {
+      "wordCount": 13,
+      "glossarySha256": "21d9f840fa4be33168c4bce82843f302e49f091cfd62a13d372a54b7c767f2b6"
+    },
+    "136": {
+      "wordCount": 5,
+      "glossarySha256": "a7cf256b2d37969051acece95f7038bf1904a09d6f62b91731133dc6873c8c8a"
+    },
+    "137": {
+      "wordCount": 8,
+      "glossarySha256": "11cde08ff049a668e767a8152218b0d639cfdae171e437a3200abe5265cf8b02"
+    },
+    "143": {
+      "wordCount": 5,
+      "glossarySha256": "259cbd8f4d8113648fe454beb19b17ed0586f2e0120a06f1eea38d7f3500266f"
+    },
+    "149": {
+      "wordCount": 3,
+      "glossarySha256": "75965a539e121e9e44300f5400b3c2122c7c43f7b8070bdffd9cacbbc6bfb6e8"
+    },
+    "150": {
+      "wordCount": 3,
+      "glossarySha256": "6844388f14851b4154b168b268d5e1bd9a39214a7896e2f4e9502fc4bb429264"
+    },
+    "154": {
+      "wordCount": 8,
+      "glossarySha256": "26edbc08e60fa067047b0139f698ad6c5530a2dffeb9c99e46526a2a9c82ccbe"
+    },
+    "155": {
+      "wordCount": 6,
+      "glossarySha256": "42bef57682da236cc4883c82d5fcf8c65c2dd307caf7e7656540b4f3fc2a52ef"
+    },
+    "156": {
+      "wordCount": 7,
+      "glossarySha256": "6d3dcd444fc1dc4c9f421c4e3cf26e907a889a6c4201ef22fb1c1aeaf7c4ede3"
+    },
+    "157": {
+      "wordCount": 8,
+      "glossarySha256": "12b970e1a8651801e3f9a557b3f9a13fa214374c9a80b2dafb080e5d72ad30a1"
+    },
+    "158": {
+      "wordCount": 8,
+      "glossarySha256": "52f24abb2b1b7aebb96ee10374a5ffe176724d425b6334941d7154a682bbe972"
+    },
+    "159": {
+      "wordCount": 2,
+      "glossarySha256": "73ecf34163433781324d1f18001e27d12ef4327510d7fa1947746ec0097a65bf"
+    }
+  }
+}

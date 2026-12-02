@@ -18,7 +18,7 @@ export const part4LessonFortyOne: TextCourseLesson = {
     {"arabic":"فَوْرٌ","russian":"немедленность; незамедлительное исполнение","kind":"masdar","reviewLessonId":35,"reviewIndex":7,"source":{"id":"tfq-vocab-0380","contextId":"p-2895","contextKind":"pair","contextSourceId":2895,"oldLesson":35,"origin":"rechecked_previous"}},
     {"arabic":"قِيرَاطٌ","russian":"кират; весовая доля","kind":"noun","reviewLessonId":35,"reviewIndex":8,"source":{"id":"tfq-vocab-0381","contextId":"p-2923","contextKind":"pair","contextSourceId":2923,"oldLesson":35,"origin":"rechecked_previous"}},
     {"arabic":"مَصُوغٌ","russian":"литое или изготовленное изделие из металла","kind":"noun","reviewLessonId":35,"reviewIndex":9,"source":{"id":"tfq-vocab-0382","contextId":"p-2921","contextKind":"pair","contextSourceId":2921,"oldLesson":35,"origin":"rechecked_previous"}},
-    {"arabic":"اِسْتَجْمَعَ – يَسْتَجْمِعُ – اِسْتِجْمَاعٌ","russian":"собирать воедино; удовлетворять всем условиям","kind":"verb","reviewLessonId":39,"reviewIndex":2,"source":{"id":"tfq-vocab-0428","contextId":"p-2905","contextKind":"pair","contextSourceId":2905,"oldLesson":39,"origin":"rechecked_previous"}},
+    {"arabic":"اِسْتَجْمَعَ – يَسْتَجْمِعُ","russian":"собирать воедино; удовлетворять всем условиям","kind":"verb","reviewLessonId":39,"reviewIndex":2,"source":{"id":"tfq-vocab-0428","contextId":"p-2905","contextKind":"pair","contextSourceId":2905,"oldLesson":39,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"كِتَابُ الزَّكَاةِ","russian":"Книга о закяте","sourceId":"h-41-0","heading":true,"headingLevel":1},

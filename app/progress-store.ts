@@ -1,7 +1,7 @@
 import { lessonSummaries } from "../content/manifest.ts";
 import { part2Summaries } from "../content/part2/manifest.ts";
 import { part3Summaries } from "../content/part3/manifest.ts";
-import { PART4_REVISION, part4LegacySummaries } from "../content/part4/revision.ts";
+import { PART4_GLOSSARY_DATE, PART4_REVISION, part4LegacySummaries } from "../content/part4/revision.ts";
 import { part5Summaries } from "../content/part5/manifest.ts";
 import { part6Summaries } from "../content/part6/manifest.ts";
 import { part7Summaries } from "../content/part7/manifest.ts";
@@ -55,6 +55,7 @@ export type ReadingCourseSession = {
   lessonId: number;
   view: "learn" | "practice" | "reading";
   index: number;
+  glossaryDate?: string;
   /** Freeze a third-course attempt using stable raw vocabulary positions. */
   wordIndexes?: number[];
   score: number;
@@ -590,7 +591,7 @@ export const progressStore = {
   },
 
   savePart4Session(session: Omit<Part4Session, "updatedAt">) {
-    const stamped: Part4Session = { ...session, updatedAt: Date.now() };
+    const stamped: Part4Session = { ...session, glossaryDate: PART4_GLOSSARY_DATE, updatedAt: Date.now() };
     const revisions = normalizePart4Revisions(read<unknown>(PART4_REVISIONS_KEY, {}));
     const current = revisions[PART4_REVISION] ?? { scores: {}, sessions: {}, totals: {} };
     revisions[PART4_REVISION] = { ...current, sessions: { ...current.sessions, [session.lessonId]: stamped } };

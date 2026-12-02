@@ -101,9 +101,13 @@ def prepare(glossary, reading):
     all_members = [number for group in groups.values() for number in group["lessons"]]
     require(all_members == list(range(1, 160)), "Books must cover all lessons once in order")
 
+    glossary_date = glossary.get("updated_at", REVISION)
+    expected_entries, expected_contexts = {
+        REVISION: (907, 737), "2026-12-02": (895, 730),
+    }[glossary_date]
     normalized_glossary = {"title_ru": BOOK, "title_ar": cleaner.arabic(glossary["title_ar"], "book.title_ar"),
                            "author_ru": canonical(glossary["author_ru"]), "revision": REVISION,
-                           "format_version": 2, "lessons": []}
+                           "format_version": 2, "updated_at": glossary_date, "lessons": []}
     normalized_reading = {"title_ru": BOOK, "author_ru": canonical(reading["author"]),
                           "revision": REVISION, "lessons": [], "items": []}
     source_index = {"revision": REVISION, "books": deepcopy(reading["groups"]), "lessons": []}
@@ -231,9 +235,9 @@ def prepare(glossary, reading):
             "book": text["book"], "rows": [row["id"] for row in lesson_rows],
             "entries": [entry["source"] for entry in prepared_entries]})
 
-    require(len(seen_entries) == glossary["totals"]["entries"] == 907, "Wrong total dictionary entry count")
-    require(total_contexts == glossary["totals"]["contexts"] == 737, "Wrong total context count")
-    require(seen_globals == set(range(1, 908)), "Global dictionary numbers must cover 1 through 907")
+    require(len(seen_entries) == glossary["totals"]["entries"] == expected_entries, "Wrong total dictionary entry count")
+    require(total_contexts == glossary["totals"]["contexts"] == expected_contexts, "Wrong total context count")
+    require(seen_globals == set(range(1, expected_entries + 1)), "Global dictionary numbers must be contiguous")
     require(row_counts == Counter(pair=4485, heading=183), "Unexpected reading row counts")
     require(len(russian_only_headings) == len(RUSSIAN_ONLY_HEADINGS), "Known Russian-only heading set changed")
     require(reading["pairs"] == 4485, "Wrong top-level reading pair count")

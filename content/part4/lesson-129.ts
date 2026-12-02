@@ -9,7 +9,6 @@ export const part4LessonOneHundredTwentyNine: TextCourseLesson = {
   arabicTitle: "[مُتْعَةُ الطَّلَاقِ]",
   title: "Дар при разводе, выплата махра и спор супругов",
   words: [
-    {"arabic":"اِسْتَنْكَرَ – يَسْتَنْكِرُ – اِسْتِنْكَارٌ","russian":"считать явно неправдоподобным; отвергать","kind":"verb","reviewLessonId":129,"reviewIndex":6,"source":{"id":"tfq-vocab-new-0008","contextId":"p-7737","contextKind":"pair","contextSourceId":7737,"oldLesson":null,"origin":"new_2026_update"}},
     {"arabic":"التَّلْجِئَةُ","russian":"притворная тайная договорённость, расходящаяся с объявленным договором","kind":"term","reviewLessonId":129,"reviewIndex":7,"source":{"id":"tfq-vocab-new-0009","contextId":"p-7757","contextKind":"pair","contextSourceId":7757,"oldLesson":null,"origin":"new_2026_update"}},
     {"arabic":"مَيْسَرَةٌ","russian":"достаток; появление средств для выплаты","kind":"noun","reviewLessonId":129,"reviewIndex":8,"source":{"id":"tfq-vocab-new-0033","contextId":"p-7720","contextKind":"pair","contextSourceId":7720,"oldLesson":null,"origin":"new_2026_update"}},
     {"arabic":"التَّحْكِيمُ","russian":"передача решения вопроса назначенному арбитру","kind":"term","reviewLessonId":129,"reviewIndex":9,"source":{"id":"tfq-vocab-new-0035","contextId":"p-7751","contextKind":"pair","contextSourceId":7751,"oldLesson":null,"origin":"new_2026_update"}},

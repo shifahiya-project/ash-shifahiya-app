@@ -1,5 +1,6 @@
 "use client";
 
+import { part4SessionNeedsRestart } from "../content/part4/revision";
 import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { lessonSummaries } from "../content/manifest";
 import { hasListening, listeningHref, listeningCatalog } from "./listening-catalog";
@@ -1742,7 +1743,9 @@ export default function Home() {
     setStepOpen([]);
 
     const sessions = textCourseProgress[courseId].sessions;
-    const parked = from === "resume" ? sessions[id] : undefined;
+    const saved = from === "resume" ? sessions[id] : undefined;
+    const parked = courseId === 4 && saved && part4SessionNeedsRestart(id, saved.view, saved.glossaryDate)
+      ? undefined : saved;
     const wordIndexes = textCourseSessionWordIndexes(courseId, lesson, parked);
     setTextWordIndexes(wordIndexes);
     setStepIndex(parked?.index ?? 0);

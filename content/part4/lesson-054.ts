@@ -9,7 +9,7 @@ export const part4LessonFiftyFour: TextCourseLesson = {
   arabicTitle: "الْمَعْدِنُ",
   title: "Рудники и извлекаемое из морей",
   words: [
-    {"arabic":"أَذَابَ – يُذِيبُ – إِذَابَةٌ","russian":"плавить; растворять","kind":"verb","reviewLessonId":48,"reviewIndex":1,"source":{"id":"tfq-vocab-0468","contextId":"p-3728","contextKind":"pair","contextSourceId":3728,"oldLesson":48,"origin":"rechecked_previous"}},
+    {"arabic":"أَذَابَ – يُذِيبُ","russian":"плавить; растворять","kind":"verb","reviewLessonId":48,"reviewIndex":1,"source":{"id":"tfq-vocab-0468","contextId":"p-3728","contextKind":"pair","contextSourceId":3728,"oldLesson":48,"origin":"rechecked_previous"}},
     {"arabic":"قِير","russian":"смола; дёготь","kind":"noun","reviewLessonId":48,"reviewIndex":2,"source":{"id":"tfq-vocab-0469","contextId":"p-3762","contextKind":"pair","contextSourceId":3762,"oldLesson":48,"origin":"rechecked_previous"}},
   ],
   fragments: [

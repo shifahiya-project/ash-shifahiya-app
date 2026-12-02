@@ -10,7 +10,7 @@ export const part4LessonThirty: TextCourseLesson = {
   title: "Молитва больного",
   words: [
     {"arabic":"صَلَاةُ الْمَرِيضِ","russian":"молитва больного","kind":"term","reviewLessonId":24,"reviewIndex":0,"source":{"id":"tfq-vocab-0299","contextId":"h-30-0","contextKind":"heading","contextSourceId":null,"oldLesson":24,"origin":"rechecked_previous"}},
-    {"arabic":"أَضْجَعَ – يُضْجِعُ – إِضْجَاعٌ","russian":"укладывать на бок","kind":"verb","reviewLessonId":24,"reviewIndex":1,"source":{"id":"tfq-vocab-0300","contextId":"p-2331","contextKind":"pair","contextSourceId":2331,"oldLesson":24,"origin":"rechecked_previous"}},
+    {"arabic":"أَضْجَعَ – يُضْجِعُ","russian":"укладывать на бок","kind":"verb","reviewLessonId":24,"reviewIndex":1,"source":{"id":"tfq-vocab-0300","contextId":"p-2331","contextKind":"pair","contextSourceId":2331,"oldLesson":24,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابُ صَلَاةِ الْمَرِيضِ","russian":"Глава о молитве больного","sourceId":"h-30-0","heading":true,"headingLevel":2},

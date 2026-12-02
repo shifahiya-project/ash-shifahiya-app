@@ -9,7 +9,7 @@ export const part4LessonSixtyTwo: TextCourseLesson = {
   arabicTitle: "سَائِرُ الشَّرَائِطِ: الطَّهَارَةُ وَالْإِسْلَامُ وَالْعَقْلُ وَالْبُلُوغُ",
   title: "Прочие условия и столп поста",
   words: [
-    {"arabic":"تَضَاعَفَ – يَتَضَاعَفُ – تَضَاعُفٌ","russian":"умножаться; накапливаться","kind":"verb","reviewLessonId":56,"reviewIndex":1,"source":{"id":"tfq-vocab-0487","contextId":"p-4135","contextKind":"pair","contextSourceId":4135,"oldLesson":56,"origin":"rechecked_previous"}},
+    {"arabic":"تَضَاعَفَ – يَتَضَاعَفُ","russian":"умножаться; накапливаться","kind":"verb","reviewLessonId":56,"reviewIndex":1,"source":{"id":"tfq-vocab-0487","contextId":"p-4135","contextKind":"pair","contextSourceId":4135,"oldLesson":56,"origin":"rechecked_previous"}},
     {"arabic":"مَظْنُون","russian":"предполагаемый; считающийся вероятным","kind":"adjective","reviewLessonId":56,"reviewIndex":2,"source":{"id":"tfq-vocab-0488","contextId":"p-4163","contextKind":"pair","contextSourceId":4163,"oldLesson":56,"origin":"rechecked_previous"}},
     {"arabic":"مُفِيق","russian":"пришедший в сознание; оправившийся","kind":"adjective","reviewLessonId":56,"reviewIndex":3,"source":{"id":"tfq-vocab-0489","contextId":"p-4141","contextKind":"pair","contextSourceId":4141,"oldLesson":56,"origin":"rechecked_previous"}},
   ],

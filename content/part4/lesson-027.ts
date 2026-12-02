@@ -9,7 +9,6 @@ export const part4LessonTwentySeven: TextCourseLesson = {
   arabicTitle: "بَابُ صَلَاةِ الْعِيدَيْنِ",
   title: "Молитва двух праздников и такбир дней ташрика",
   words: [
-    {"arabic":"أَيَّامُ التَّشْرِيقِ","russian":"дни ташрика","kind":"term","reviewLessonId":21,"reviewIndex":0,"source":{"id":"tfq-vocab-0289","contextId":"h-27-31","contextKind":"heading","contextSourceId":null,"oldLesson":21,"origin":"rechecked_previous"}},
     {"arabic":"إِخْفَاءٌ","russian":"ихфа; тихое, скрытое произнесение","kind":"term","reviewLessonId":21,"reviewIndex":1,"source":{"id":"tfq-vocab-0290","contextId":"p-2193","contextKind":"pair","contextSourceId":2193,"oldLesson":21,"origin":"rechecked_previous"}},
     {"arabic":"بِدَايَةٌ","russian":"начало","kind":"noun","reviewLessonId":21,"reviewIndex":2,"source":{"id":"tfq-vocab-0291","contextId":"p-2179","contextKind":"pair","contextSourceId":2179,"oldLesson":21,"origin":"rechecked_previous"}},
     {"arabic":"رُمْحٌ","russian":"копьё","kind":"noun","reviewLessonId":21,"reviewIndex":3,"source":{"id":"tfq-vocab-0292","contextId":"p-2147","contextKind":"pair","contextSourceId":2147,"oldLesson":21,"origin":"rechecked_previous"}},

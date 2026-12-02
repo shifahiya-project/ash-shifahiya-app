@@ -9,7 +9,7 @@ export const part4LessonEightyThree: TextCourseLesson = {
   arabicTitle: "",
   title: "Охота и возмещение за дичь",
   words: [
-    {"arabic":"أَحَلَّ – يُحِلُّ – إِحْلَالٌ","russian":"делать дозволенным; выводить из ихрама","kind":"verb","reviewLessonId":77,"reviewIndex":0,"source":{"id":"tfq-vocab-0573","contextId":"p-5372","contextKind":"pair","contextSourceId":5372,"oldLesson":77,"origin":"rechecked_previous"}},
+    {"arabic":"أَحَلَّ – يُحِلُّ","russian":"делать дозволенным; выводить из ихрама","kind":"verb","reviewLessonId":77,"reviewIndex":0,"source":{"id":"tfq-vocab-0573","contextId":"p-5372","contextKind":"pair","contextSourceId":5372,"oldLesson":77,"origin":"rechecked_previous"}},
     {"arabic":"ثَنِيَّةٌ","russian":"сания; животное, у которого сменились передние зубы","kind":"term","reviewLessonId":77,"reviewIndex":1,"source":{"id":"tfq-vocab-0574","contextId":"p-5398","contextKind":"pair","contextSourceId":5398,"oldLesson":77,"origin":"rechecked_previous"}},
     {"arabic":"جَفْرَةٌ","russian":"джафра; шестимесячный козлёнок","kind":"term","reviewLessonId":77,"reviewIndex":2,"source":{"id":"tfq-vocab-0575","contextId":"p-5400","contextKind":"pair","contextSourceId":5400,"oldLesson":77,"origin":"rechecked_previous"}},
     {"arabic":"سَيَّارَةٌ","russian":"путники; караван","kind":"noun","reviewLessonId":77,"reviewIndex":3,"source":{"id":"tfq-vocab-0576","contextId":"p-5372","contextKind":"pair","contextSourceId":5372,"oldLesson":77,"origin":"rechecked_previous"}},

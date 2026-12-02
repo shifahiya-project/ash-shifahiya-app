@@ -11,7 +11,7 @@ export const part4LessonThirtyTwo: TextCourseLesson = {
   words: [
     {"arabic":"صَلَاةُ الْوِتْرِ","russian":"молитва витр","kind":"term","reviewLessonId":26,"reviewIndex":0,"source":{"id":"tfq-vocab-0305","contextId":"h-32-0","contextKind":"heading","contextSourceId":null,"oldLesson":26,"origin":"rechecked_previous"}},
     {"arabic":"بُرْجٌ","russian":"башня; созвездие","kind":"noun","reviewLessonId":26,"reviewIndex":1,"source":{"id":"tfq-vocab-0306","contextId":"p-2429","contextKind":"pair","contextSourceId":2429,"oldLesson":26,"origin":"rechecked_previous"}},
-    {"arabic":"تَرَجَّحَ – يَتَرَجَّحُ – تَرَجُّحٌ","russian":"становиться более весомым или предпочтительным","kind":"verb","reviewLessonId":26,"reviewIndex":2,"source":{"id":"tfq-vocab-0307","contextId":"p-2415","contextKind":"pair","contextSourceId":2415,"oldLesson":26,"origin":"rechecked_previous"}},
+    {"arabic":"تَرَجَّحَ – يَتَرَجَّحُ","russian":"становиться более весомым или предпочтительным","kind":"verb","reviewLessonId":26,"reviewIndex":2,"source":{"id":"tfq-vocab-0307","contextId":"p-2415","contextKind":"pair","contextSourceId":2415,"oldLesson":26,"origin":"rechecked_previous"}},
     {"arabic":"قَبِيلٌ","russian":"разряд; категория","kind":"noun","reviewLessonId":26,"reviewIndex":3,"source":{"id":"tfq-vocab-0308","contextId":"p-2409","contextKind":"pair","contextSourceId":2409,"oldLesson":26,"origin":"rechecked_previous"}},
     {"arabic":"قَنَتَ – يَقْنُتُ – قُنُوتٌ","russian":"совершать кунут; благоговейно стоять в молитве","kind":"verb","reviewLessonId":26,"reviewIndex":4,"source":{"id":"tfq-vocab-0309","contextId":"p-2421","contextKind":"pair","contextSourceId":2421,"oldLesson":26,"origin":"rechecked_previous"}},
   ],

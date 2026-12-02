@@ -9,9 +9,8 @@ export const part4LessonSixtyEight: TextCourseLesson = {
   arabicTitle: "بَابُ الِاعْتِكَافِ",
   title: "Глава об итикафе",
   words: [
-    {"arabic":"اِعْتَكَفَ – يَعْتَكِفُ – اِعْتِكَافٌ","russian":"совершать и‘тикаф","kind":"verb","reviewLessonId":62,"reviewIndex":0,"source":{"id":"tfq-vocab-0509","contextId":"p-4529","contextKind":"pair","contextSourceId":4529,"oldLesson":62,"origin":"rechecked_previous"}},
-    {"arabic":"اِنْهَدَمَ – يَنْهَدِمُ – اِنْهِدَامٌ","russian":"разрушаться; обваливаться","kind":"verb","reviewLessonId":62,"reviewIndex":1,"source":{"id":"tfq-vocab-0510","contextId":"p-4529","contextKind":"pair","contextSourceId":4529,"oldLesson":62,"origin":"rechecked_previous"}},
-    {"arabic":"اِلْتَزَمَ – يَلْتَزِمُ – اِلْتِزَامٌ","russian":"обязываться; придерживаться","kind":"verb","reviewLessonId":62,"reviewIndex":2,"source":{"id":"tfq-vocab-0511","contextId":"p-4527","contextKind":"pair","contextSourceId":4527,"oldLesson":62,"origin":"rechecked_previous"}},
+    {"arabic":"اِنْهَدَمَ – يَنْهَدِمُ","russian":"разрушаться; обваливаться","kind":"verb","reviewLessonId":62,"reviewIndex":1,"source":{"id":"tfq-vocab-0510","contextId":"p-4529","contextKind":"pair","contextSourceId":4529,"oldLesson":62,"origin":"rechecked_previous"}},
+    {"arabic":"اِلْتَزَمَ – يَلْتَزِمُ","russian":"обязываться; придерживаться","kind":"verb","reviewLessonId":62,"reviewIndex":2,"source":{"id":"tfq-vocab-0511","contextId":"p-4527","contextKind":"pair","contextSourceId":4527,"oldLesson":62,"origin":"rechecked_previous"}},
     {"arabic":"رَمْزٌ","russian":"знак; условный жест","kind":"noun","reviewLessonId":62,"reviewIndex":3,"source":{"id":"tfq-vocab-0512","contextId":"p-4565","contextKind":"pair","contextSourceId":4565,"oldLesson":62,"origin":"rechecked_previous"}},
   ],
   fragments: [

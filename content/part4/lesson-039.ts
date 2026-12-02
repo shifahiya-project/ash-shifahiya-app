@@ -10,12 +10,12 @@ export const part4LessonThirtyNine: TextCourseLesson = {
   title: "Молитва над покойным",
   words: [
     {"arabic":"جَنِينٌ","russian":"зародыш; плод","kind":"noun","reviewLessonId":33,"reviewIndex":0,"source":{"id":"tfq-vocab-0348","contextId":"p-2778","contextKind":"pair","contextSourceId":2778,"oldLesson":33,"origin":"rechecked_previous"}},
-    {"arabic":"حَاذَى – يُحَاذِي – مُحَاذَاةٌ","russian":"располагаться вровень; находиться напротив","kind":"verb","reviewLessonId":33,"reviewIndex":1,"source":{"id":"tfq-vocab-0349","contextId":"p-2798","contextKind":"pair","contextSourceId":2798,"oldLesson":33,"origin":"rechecked_previous"}},
+    {"arabic":"حَاذَى – يُحَاذِي","russian":"располагаться вровень; находиться напротив","kind":"verb","reviewLessonId":33,"reviewIndex":1,"source":{"id":"tfq-vocab-0349","contextId":"p-2798","contextKind":"pair","contextSourceId":2798,"oldLesson":33,"origin":"rechecked_previous"}},
     {"arabic":"خَنْقٌ","russian":"удушение","kind":"masdar","reviewLessonId":33,"reviewIndex":2,"source":{"id":"tfq-vocab-0350","contextId":"p-2784","contextKind":"pair","contextSourceId":2784,"oldLesson":33,"origin":"rechecked_previous"}},
     {"arabic":"دَرَجٌ","russian":"ступенчатое расположение","kind":"noun","reviewLessonId":33,"reviewIndex":3,"source":{"id":"tfq-vocab-0351","contextId":"p-2804","contextKind":"pair","contextSourceId":2804,"oldLesson":33,"origin":"rechecked_previous"}},
     {"arabic":"فَرِيقٌ","russian":"группа; часть людей","kind":"noun","reviewLessonId":33,"reviewIndex":4,"source":{"id":"tfq-vocab-0352","contextId":"p-2770","contextKind":"pair","contextSourceId":2770,"oldLesson":33,"origin":"rechecked_previous"}},
     {"arabic":"مُكابِر","russian":"дерзко нападающий с оружием","kind":"term","reviewLessonId":33,"reviewIndex":5,"source":{"id":"tfq-vocab-0353","contextId":"p-2784","contextKind":"pair","contextSourceId":2784,"oldLesson":33,"origin":"rechecked_previous"}},
-    {"arabic":"نَبْشٌ","russian":"вскрытие; раскапывание могилы","kind":"masdar","reviewLessonId":33,"reviewIndex":6,"source":{"id":"tfq-vocab-0354","contextId":"p-2826","contextKind":"pair","contextSourceId":2826,"oldLesson":33,"origin":"rechecked_previous"}},
+    {"arabic":"نَبْشُ الْقَبْرِ","russian":"вскрытие могилы","kind":"expression","reviewLessonId":33,"reviewIndex":6,"source":{"id":"tfq-vocab-0354","contextId":"p-2826","contextKind":"pair","contextSourceId":2826,"oldLesson":33,"origin":"rechecked_previous"}},
     {"arabic":"هَالَ – يَهِيلُ – هَيْلٌ","russian":"насыпать; наваливать землю","kind":"verb","reviewLessonId":33,"reviewIndex":7,"source":{"id":"tfq-vocab-0355","contextId":"p-2826","contextKind":"pair","contextSourceId":2826,"oldLesson":33,"origin":"rechecked_previous"}},
   ],
   fragments: [

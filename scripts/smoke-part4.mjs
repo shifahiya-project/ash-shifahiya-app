@@ -15,7 +15,7 @@ const files = (await readdir("content/part4")).filter((file) => /^lesson-\d+\.ts
   .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
 const lessons = await Promise.all(files.map(async (file) => Object.values(await import(`../content/part4/${file}`))[0]));
 assert.equal(lessons.length, 159);
-assert.equal(lessons.flatMap((lesson) => lesson.words).length, 907);
+assert.equal(lessons.flatMap((lesson) => lesson.words).length, 895);
 assert.equal(lessons.flatMap((lesson) => lesson.fragments).length, 4668);
 await access(`${SITE}/index.html`);
 const executablePath = process.env.SMOKE_CHROMIUM ?? "/usr/bin/chromium";

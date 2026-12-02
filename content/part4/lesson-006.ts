@@ -10,8 +10,8 @@ export const part4LessonSix: TextCourseLesson = {
   title: "Положения, связанные с хадасом",
   words: [
     {"arabic":"نُفَسَاءُ","russian":"женщина в состоянии послеродового кровотечения","kind":"term","reviewLessonId":3,"reviewIndex":16,"source":{"id":"tfq-vocab-0076","contextId":"p-646","contextKind":"pair","contextSourceId":646,"oldLesson":3,"origin":"rechecked_previous"}},
-    {"arabic":"أَبَاحَ – يُبِيحُ – إِبَاحَةٌ","russian":"дозволять","kind":"verb","reviewLessonId":4,"reviewIndex":0,"source":{"id":"tfq-vocab-0077","contextId":"p-650","contextKind":"pair","contextSourceId":650,"oldLesson":4,"origin":"rechecked_previous"}},
-    {"arabic":"أَجْنَبَ – يُجْنِبُ – إِجْنَابٌ","russian":"входить в состояние большого осквернения","kind":"verb","reviewLessonId":4,"reviewIndex":1,"source":{"id":"tfq-vocab-0078","contextId":"p-686","contextKind":"pair","contextSourceId":686,"oldLesson":4,"origin":"rechecked_previous"}},
+    {"arabic":"أَبَاحَ – يُبِيحُ","russian":"дозволять","kind":"verb","reviewLessonId":4,"reviewIndex":0,"source":{"id":"tfq-vocab-0077","contextId":"p-650","contextKind":"pair","contextSourceId":650,"oldLesson":4,"origin":"rechecked_previous"}},
+    {"arabic":"أَجْنَبَ – يُجْنِبُ","russian":"входить в состояние большого осквернения","kind":"verb","reviewLessonId":4,"reviewIndex":1,"source":{"id":"tfq-vocab-0078","contextId":"p-686","contextKind":"pair","contextSourceId":686,"oldLesson":4,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"وَأَمَّا بَيَانُ أَحْكَامِ الْحَدَثِ فَنَقُولُ: هَهُنَا خَمْسَةُ أَشْخَاصٍ: الْمُحْدِثُ وَالْجُنُبُ وَالْحَائِضُ وَالنُّفَسَاءُ وَالْمُسْتَحَاضَةُ.","russian":"Что же до правовых последствий хадаса, то здесь рассматриваются пять случаев: человек без малого омовения (мухдис), человек в состоянии джанабы (джунуб), женщина во время хайда, женщина во время нифаса и женщина с истихадой.","sourceId":"p-646"},

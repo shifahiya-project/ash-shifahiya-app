@@ -11,9 +11,9 @@ export const part4LessonSeventyFour: TextCourseLesson = {
   words: [
     {"arabic":"التَّلْبِيَةُ","russian":"тальбия; формула отклика паломника","kind":"term","reviewLessonId":68,"reviewIndex":0,"source":{"id":"tfq-vocab-0533","contextId":"p-4914","contextKind":"pair","contextSourceId":4914,"oldLesson":68,"origin":"rechecked_previous"}},
     {"arabic":"الْمِيقَاتُ","russian":"микат; установленная граница или время вступления в ихрам","kind":"term","reviewLessonId":68,"reviewIndex":1,"source":{"id":"tfq-vocab-0534","contextId":"p-4894","contextKind":"pair","contextSourceId":4894,"oldLesson":68,"origin":"rechecked_previous"}},
-    {"arabic":"اِعْتَمَرَ – يَعْتَمِرُ – اِعْتِمَارٌ","russian":"совершать ‘умру","kind":"verb","reviewLessonId":68,"reviewIndex":2,"source":{"id":"tfq-vocab-0535","contextId":"p-4904","contextKind":"pair","contextSourceId":4904,"oldLesson":68,"origin":"rechecked_previous"}},
+    {"arabic":"اِعْتَمَرَ – يَعْتَمِرُ","russian":"совершать ‘умру","kind":"verb","reviewLessonId":68,"reviewIndex":2,"source":{"id":"tfq-vocab-0535","contextId":"p-4904","contextKind":"pair","contextSourceId":4904,"oldLesson":68,"origin":"rechecked_previous"}},
     {"arabic":"حَطَّابٌ","russian":"дровосек; сборщик дров","kind":"noun","reviewLessonId":68,"reviewIndex":3,"source":{"id":"tfq-vocab-0536","contextId":"p-4944","contextKind":"pair","contextSourceId":4944,"oldLesson":68,"origin":"rechecked_previous"}},
-    {"arabic":"لَبَّى – يُلَبِّي – تَلْبِيَةٌ","russian":"произносить тальбию","kind":"verb","reviewLessonId":68,"reviewIndex":5,"source":{"id":"tfq-vocab-0538","contextId":"p-4920","contextKind":"pair","contextSourceId":4920,"oldLesson":68,"origin":"rechecked_previous"}},
+    {"arabic":"لَبَّى – يُلَبِّي","russian":"произносить тальбию","kind":"verb","reviewLessonId":68,"reviewIndex":5,"source":{"id":"tfq-vocab-0538","contextId":"p-4920","contextKind":"pair","contextSourceId":4920,"oldLesson":68,"origin":"rechecked_previous"}},
     {"arabic":"نَجْدٌ","russian":"Неджд","kind":"proper_name","reviewLessonId":68,"reviewIndex":6,"source":{"id":"tfq-vocab-0539","contextId":"p-4892","contextKind":"pair","contextSourceId":4892,"oldLesson":68,"origin":"rechecked_previous"}},
   ],
   fragments: [

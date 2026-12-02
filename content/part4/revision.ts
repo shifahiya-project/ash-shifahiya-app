@@ -1,5 +1,13 @@
 // Versioned fiqh progress: old numerical lesson IDs belong to the legacy edition.
 export const PART4_REVISION = "tuhfat-2026-11-17";
+export const PART4_GLOSSARY_DATE = "2026-12-02";
+const changedGlossaryLessons = new Set([3, 5, 14, 25, 27, 60, 68, 78, 91, 129, 137]);
+
+/** Only vocabulary attempts with removed slots need to restart. */
+export function part4SessionNeedsRestart(lessonId: number, view: string, glossaryDate?: string) {
+  return glossaryDate !== PART4_GLOSSARY_DATE && view !== "reading" && changedGlossaryLessons.has(lessonId);
+}
+
 export const PART4_SOURCE_DATE = "2026-11-17";
 export const PART4_LESSON_COUNT = 159;
 

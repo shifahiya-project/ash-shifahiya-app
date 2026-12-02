@@ -9,8 +9,8 @@ export const part4LessonSixtySix: TextCourseLesson = {
   arabicTitle: "وُجُوبُ الْكَفَّارَةِ",
   title: "Каффара и связанные с ней положения",
   words: [
-    {"arabic":"اِغْتَابَ – يَغْتَابُ – اِغْتِيَابٌ","russian":"злословить за спиной","kind":"verb","reviewLessonId":60,"reviewIndex":0,"source":{"id":"tfq-vocab-0504","contextId":"p-4378","contextKind":"pair","contextSourceId":4378,"oldLesson":60,"origin":"rechecked_previous"}},
-    {"arabic":"أَهْلَكَ – يُهْلِكُ – إِهْلَاكٌ","russian":"губить; уничтожать","kind":"verb","reviewLessonId":60,"reviewIndex":1,"source":{"id":"tfq-vocab-0505","contextId":"p-4400","contextKind":"pair","contextSourceId":4400,"oldLesson":60,"origin":"rechecked_previous"}},
+    {"arabic":"اِغْتَابَ – يَغْتَابُ","russian":"злословить за спиной","kind":"verb","reviewLessonId":60,"reviewIndex":0,"source":{"id":"tfq-vocab-0504","contextId":"p-4378","contextKind":"pair","contextSourceId":4378,"oldLesson":60,"origin":"rechecked_previous"}},
+    {"arabic":"أَهْلَكَ – يُهْلِكُ","russian":"губить; уничтожать","kind":"verb","reviewLessonId":60,"reviewIndex":1,"source":{"id":"tfq-vocab-0505","contextId":"p-4400","contextKind":"pair","contextSourceId":4400,"oldLesson":60,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"وُجُوبُ الْكَفَّارَةِ","russian":"Обязательность искупления (каффары)","sourceId":"h-66-0","heading":true,"headingLevel":2},

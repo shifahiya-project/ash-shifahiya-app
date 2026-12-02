@@ -9,7 +9,7 @@ export const part4LessonOneHundredNineteen: TextCourseLesson = {
   arabicTitle: "",
   title: "Икаля: расторжение по взаимному согласию",
   words: [
-    {"arabic":"تَقَايَلَ – يَتَقَايَلُ – تَقَايُلٌ","russian":"взаимно соглашаться на расторжение сделки","kind":"verb","reviewLessonId":112,"reviewIndex":1,"source":{"id":"tfq-vocab-0717","contextId":"p-7202","contextKind":"pair","contextSourceId":7202,"oldLesson":112,"origin":"rechecked_previous"}},
+    {"arabic":"تَقَايَلَ – يَتَقَايَلُ","russian":"взаимно соглашаться на расторжение сделки","kind":"verb","reviewLessonId":112,"reviewIndex":1,"source":{"id":"tfq-vocab-0717","contextId":"p-7202","contextKind":"pair","contextSourceId":7202,"oldLesson":112,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"وَأَمَّا الْإِقَالَةُ  فَمَشْرُوعَةٌ لِقَوْلِهِ ﷺ: «مَنْ أَقَالَ نَادِمًا بَيْعَتَهُ أَقَالَ اللَّهُ عَثْرَتَهُ يَوْمَ الْقِيَامَةِ».","russian":"Икаля, расторжение по взаимному согласию, дозволена. Посланник Аллаха ﷺ сказал: «Кто согласится расторгнуть сделку с тем, кто о ней пожалел, тому Аллах простит его оплошность в День воскресения».","sourceId":"p-7192"},

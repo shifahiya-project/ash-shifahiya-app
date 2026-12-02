@@ -9,9 +9,9 @@ export const part4LessonEightyTwo: TextCourseLesson = {
   arabicTitle: "وَأَمَّا مَسَائِلُ الْمَحْظُورَاتِ",
   title: "Запреты ихрама и возмещение за их нарушение",
   words: [
-    {"arabic":"اِئْتَزَرَ – يَأْتَزِرُ – اِئْتِزَارٌ","russian":"подпоясываться изаром","kind":"verb","reviewLessonId":76,"reviewIndex":0,"source":{"id":"tfq-vocab-0568","contextId":"p-5352","contextKind":"pair","contextSourceId":5352,"oldLesson":76,"origin":"rechecked_previous"}},
+    {"arabic":"اِئْتَزَرَ – يَأْتَزِرُ","russian":"подпоясываться изаром","kind":"verb","reviewLessonId":76,"reviewIndex":0,"source":{"id":"tfq-vocab-0568","contextId":"p-5352","contextKind":"pair","contextSourceId":5352,"oldLesson":76,"origin":"rechecked_previous"}},
     {"arabic":"تِكَّةٌ","russian":"гашник; поясной шнур шаровар","kind":"noun","reviewLessonId":76,"reviewIndex":1,"source":{"id":"tfq-vocab-0569","contextId":"p-5360","contextKind":"pair","contextSourceId":5360,"oldLesson":76,"origin":"rechecked_previous"}},
-    {"arabic":"تَوَشَّحَ – يَتَوَشَّحُ – تَوَشُّحٌ","russian":"оборачивать одежду через плечо","kind":"verb","reviewLessonId":76,"reviewIndex":2,"source":{"id":"tfq-vocab-0570","contextId":"p-5352","contextKind":"pair","contextSourceId":5352,"oldLesson":76,"origin":"rechecked_previous"}},
+    {"arabic":"تَوَشَّحَ – يَتَوَشَّحُ","russian":"оборачивать одежду через плечо","kind":"verb","reviewLessonId":76,"reviewIndex":2,"source":{"id":"tfq-vocab-0570","contextId":"p-5352","contextKind":"pair","contextSourceId":5352,"oldLesson":76,"origin":"rechecked_previous"}},
     {"arabic":"جُوَالِقٌ","russian":"большой мешок; вьючная сума","kind":"noun","reviewLessonId":76,"reviewIndex":3,"source":{"id":"tfq-vocab-0571","contextId":"p-5354","contextKind":"pair","contextSourceId":5354,"oldLesson":76,"origin":"rechecked_previous"}},
     {"arabic":"فَتَقَ – يَفْتِقُ – فَتْقٌ","russian":"распарывать шов","kind":"verb","reviewLessonId":76,"reviewIndex":4,"source":{"id":"tfq-vocab-0572","contextId":"p-5360","contextKind":"pair","contextSourceId":5360,"oldLesson":76,"origin":"rechecked_previous"}},
   ],

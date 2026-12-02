@@ -26,7 +26,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга очищения",
     "arabicTitle": "بَابُ الْحَدَثِ",
     "title": "Хадас: выход нечистот и состояние непрерывного нарушения чистоты",
-    "wordCount": 14,
+    "wordCount": 13,
     "fragmentCount": 48
   },
   {
@@ -44,7 +44,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга очищения",
     "arabicTitle": "الْجَنَابَةُ وَالْغُسْلُ",
     "title": "Большое осквернение и полное омовение",
-    "wordCount": 15,
+    "wordCount": 14,
     "fragmentCount": 53
   },
   {
@@ -125,7 +125,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга очищения",
     "arabicTitle": "",
     "title": "Средства и способы очищения",
-    "wordCount": 25,
+    "wordCount": 23,
     "fragmentCount": 52
   },
   {
@@ -224,7 +224,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга молитвы",
     "arabicTitle": "بَابُ صَلَاةِ الْمُسَافِرِ",
     "title": "Молитва путника и молитва на верховом животном",
-    "wordCount": 9,
+    "wordCount": 8,
     "fragmentCount": 47
   },
   {
@@ -242,7 +242,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга молитвы",
     "arabicTitle": "بَابُ صَلَاةِ الْعِيدَيْنِ",
     "title": "Молитва двух праздников и такбир дней ташрика",
-    "wordCount": 6,
+    "wordCount": 5,
     "fragmentCount": 48
   },
   {
@@ -539,7 +539,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга о посте",
     "arabicTitle": "الشَّرْطُ الْأَوَّلُ: الْوَقْتُ",
     "title": "Первое условие поста: время",
-    "wordCount": 8,
+    "wordCount": 7,
     "fragmentCount": 47
   },
   {
@@ -611,7 +611,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга о посте",
     "arabicTitle": "بَابُ الِاعْتِكَافِ",
     "title": "Глава об итикафе",
-    "wordCount": 4,
+    "wordCount": 3,
     "fragmentCount": 57
   },
   {
@@ -701,7 +701,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга обрядов паломничества",
     "arabicTitle": "",
     "title": "Муздалифа, день заклания и таваф аз-зияра",
-    "wordCount": 4,
+    "wordCount": 3,
     "fragmentCount": 19
   },
   {
@@ -818,7 +818,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга о купле-продаже",
     "arabicTitle": "",
     "title": "Одиннадцатое условие и виды товаров, допускаемых в саляме",
-    "wordCount": 8,
+    "wordCount": 7,
     "fragmentCount": 31
   },
   {
@@ -1160,7 +1160,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга о браке (никах)",
     "arabicTitle": "[مُتْعَةُ الطَّلَاقِ]",
     "title": "Дар при разводе, выплата махра и спор супругов",
-    "wordCount": 5,
+    "wordCount": 4,
     "fragmentCount": 28
   },
   {
@@ -1232,7 +1232,7 @@ export const part4Summaries: TextCourseSummary[] = [
     "section": "Книга о разводе (таляк)",
     "arabicTitle": "[أَقْسَامُ الطَّلَاقِ الْبَائِنِ]",
     "title": "Разряды окончательного развода",
-    "wordCount": 9,
+    "wordCount": 8,
     "fragmentCount": 40
   },
   {

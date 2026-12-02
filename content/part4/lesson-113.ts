@@ -9,7 +9,7 @@ export const part4LessonOneHundredThirteen: TextCourseLesson = {
   arabicTitle: "",
   title: "Прекращение хийара осмотра, слепой покупатель и спор сторон",
   words: [
-    {"arabic":"اِسْتَوْلَدَ – يَسْتَوْلِدُ – اِسْتِيلَادٌ","russian":"делать рабыню матерью своего ребёнка","kind":"verb","reviewLessonId":106,"reviewIndex":0,"source":{"id":"tfq-vocab-0685","contextId":"p-6890","contextKind":"pair","contextSourceId":6890,"oldLesson":106,"origin":"rechecked_previous"}},
+    {"arabic":"اِسْتَوْلَدَ – يَسْتَوْلِدُ","russian":"делать рабыню матерью своего ребёнка","kind":"verb","reviewLessonId":106,"reviewIndex":0,"source":{"id":"tfq-vocab-0685","contextId":"p-6890","contextKind":"pair","contextSourceId":6890,"oldLesson":106,"origin":"rechecked_previous"}},
     {"arabic":"عَمىً","russian":"слепота","kind":"masdar","reviewLessonId":106,"reviewIndex":1,"source":{"id":"tfq-vocab-0686","contextId":"p-6908","contextKind":"pair","contextSourceId":6908,"oldLesson":106,"origin":"rechecked_previous"}},
   ],
   fragments: [

@@ -9,7 +9,7 @@ export const part4LessonFiftyFive: TextCourseLesson = {
   arabicTitle: "بَابُ صَدَقَةِ الْفِطْرِ",
   title: "Обязательность садакат аль-фитр",
   words: [
-    {"arabic":"تَحَمَّلَ – يَتَحَمَّلُ – تَحَمُّلٌ","russian":"принимать на себя; нести обязанность","kind":"verb","reviewLessonId":49,"reviewIndex":0,"source":{"id":"tfq-vocab-0470","contextId":"p-3814","contextKind":"pair","contextSourceId":3814,"oldLesson":49,"origin":"rechecked_previous"}},
+    {"arabic":"تَحَمَّلَ – يَتَحَمَّلُ","russian":"принимать на себя; нести обязанность","kind":"verb","reviewLessonId":49,"reviewIndex":0,"source":{"id":"tfq-vocab-0470","contextId":"p-3814","contextKind":"pair","contextSourceId":3814,"oldLesson":49,"origin":"rechecked_previous"}},
   ],
   fragments: [
     {"arabic":"بَابُ صَدَقَةِ الْفِطْرِ","russian":"Глава о садакат аль-фитр","sourceId":"h-55-0","heading":true,"headingLevel":2},
