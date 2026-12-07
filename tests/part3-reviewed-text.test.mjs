@@ -78,7 +78,17 @@ for (const [book, edition] of Object.entries(cleanup.books)) {
     assert.equal(part3TextFingerprint(expected), vocabulary.books[book].sha256);
     const mainText = mainTextBook(book);
     assert.equal(part3TextFingerprint(mainText), edition.sha256, "the original review fingerprint stays valid");
-    for (const input of [sourceBook(book, true), sourceBook(book, false), mainText, structuredClone(expected)]) {
+    const previousStages = edition.previousSha256 ? [mainText, expected].map((stage, index) => {
+      const legacy = structuredClone(stage);
+      const correction = cleanup.corrections.find((entry) => entry.lesson === 23 && entry.fragment === 28);
+      legacy.find((lesson) => lesson.id === 23 - edition.offset).fragments[27] = {
+        arabic: correction.arabic.before, russian: "",
+      };
+      assert.equal(part3TextFingerprint(legacy),
+        index === 0 ? edition.previousSha256 : edition.previousVocabularySha256);
+      return legacy;
+    }) : [];
+    for (const input of [sourceBook(book, true), sourceBook(book, false), ...previousStages, mainText, structuredClone(expected)]) {
       applyPart3ReviewedText(book, input);
       assert.deepEqual(input, expected);
       applyPart3ReviewedText(book, input);
@@ -131,7 +141,7 @@ test("retirement is part of the reviewed fingerprint and cannot silently reactiv
   }
 });
 
-test("only the main text reaches lessons, including an untranslated Arabic source passage", () => {
+test("only the main text reaches lessons, including the restored Kursavi passage", () => {
   assert.equal(course.length, 37);
   assert.equal(course.reduce((n, lesson) => n + lesson.words.length, 0), 894);
   assert.equal(course.reduce((n, lesson) => n + lesson.words.filter((word) => !word.retired).length, 0), 893);
@@ -140,10 +150,10 @@ test("only the main text reaches lessons, including an untranslated Arabic sourc
       assert.doesNotMatch(line.arabic + line.russian, /PDF|Примечание редактора|\([1-7]\)|\* \* \*|---/);
     }
   }
-  const missing = cleanup.untranslated[0];
-  const fragment = course.find((lesson) => lesson.id === missing.lesson).fragments[missing.fragment - 1];
-  assert.equal(fragment.arabic, missing.arabic);
-  assert.equal(fragment.russian, "");
+  const fragment = course.find((lesson) => lesson.id === 23).fragments[27];
+  assert.match(fragment.arabic, /بِالْأَحْكَامِ يَتَوَقَّفُ/);
+  assert.match(fragment.russian, /почерпнуты из Шариата/);
+  assert.deepEqual(cleanup.untranslated, []);
 });
 
 test("the real CLI keeps corrected words and main text when both original books are reimported", async () => {
