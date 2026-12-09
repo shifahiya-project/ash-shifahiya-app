@@ -56,7 +56,23 @@ export function applyPart3ReviewedText(book, lessons) {
 
   // Both review layers must pass before any caller-owned data changes.
   const updated = structuredClone(lessons);
-  applyMainTextReview(book, updated, edition);
+  // Upgrade the two exact previously reviewed snapshots without replaying
+  // footnote removal or vocabulary edits on a book that already has them.
+  const previous = part3TextFingerprint(lessons);
+  const wasMainText = previous === edition.previousSha256;
+  if (wasMainText || previous === edition.previousVocabularySha256) {
+    const fragment = updated.find((lesson) => lesson.id === 23 - edition.offset).fragments[27];
+    const correction = review.corrections.find((entry) => entry.lesson === 23 && entry.fragment === 28);
+    assert.deepEqual(fragment, { arabic: correction.arabic.before, russian: "" });
+    Object.assign(fragment, { arabic: correction.arabic.after, russian: correction.russian.after });
+    if (wasMainText) {
+      assert.equal(part3TextFingerprint(updated), edition.sha256);
+    } else {
+      assert(isPart3VocabularyReviewed(book, updated, part3TextFingerprint));
+    }
+  } else {
+    applyMainTextReview(book, updated, edition);
+  }
   applyPart3VocabularyReview(book, updated, part3TextFingerprint);
   lessons.splice(0, lessons.length, ...updated);
 }
