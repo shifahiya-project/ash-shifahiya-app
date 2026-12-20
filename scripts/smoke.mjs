@@ -34,7 +34,9 @@ import assert from "node:assert/strict";
 import { part11LessonOne } from "../content/part11/lesson-001.ts";
 import { part11LessonNinetyFour } from "../content/part11/lesson-094.ts";
 import { part2LessonOne } from "../content/part2/lesson-01.ts";
+import { part2LessonTwo } from "../content/part2/lesson-02.ts";
 import { part2LessonEleven } from "../content/part2/lesson-11.ts";
+import { part8LessonTwo } from "../content/part8/lesson-002.ts";
 import { part2Questions } from "../content/part2/questions.ts";
 import { part2VocabularyQuestions } from "../content/part2/vocabulary-questions.ts";
 
@@ -226,6 +228,27 @@ try {
     await page.locator("#course-parts").waitFor();
   };
 
+  // The same open tab must pick up tomorrow's cards without another save or reload.
+  const overnight = await browser.newPage({ timezoneId: "Europe/Moscow" });
+  await overnight.clock.install({ time: new Date("2026-12-20T20:59:00Z") });
+  await overnight.addInitScript(() => {
+    const card = { box: 1, lastReviewed: "2026-12-19", correct: 1, wrong: 0 };
+    localStorage.setItem("shifahiya-card-progress-v1", JSON.stringify({
+      "lesson-1-deck-0-word-0-ar-ru": { ...card, nextReview: "2026-12-20" },
+      "lesson-1-deck-0-word-1-ar-ru": { ...card, nextReview: "2026-12-21" },
+    }));
+  });
+  await overnight.goto(origin);
+  await overnight.getByText("1 карточка на сегодня", { exact: true }).waitFor();
+  await overnight.clock.fastForward(61_000);
+  await overnight.getByText("2 карточки на сегодня", { exact: true }).waitFor();
+  await overnight.getByRole("button", { name: "Повторить сейчас" }).click();
+  await overnight.getByRole("button", { name: "Показать ответ" }).click();
+  await overnight.getByRole("button", { name: /Вспомнил/ }).click();
+  assert.equal(await overnight.locator(".lesson-progress .counter").innerText(), "2/2");
+  assert.equal(await overnight.locator(".track span").evaluate((bar) => bar.style.width), "50%");
+  await overnight.close();
+
   // The hero follows the curriculum even when the menu or a saved link points
   // at another part. Completed lessons include their audio where available.
   const audioCatalog = JSON.parse(await readFile("public/text-and-audio/catalog.json", "utf8"));
@@ -304,7 +327,7 @@ try {
 
   // The second part teaches words in both directions before reading, then
   // checks the words in context only after the recording has been studied.
-  await page.evaluate((catalog) => {
+  await page.evaluate(({ catalog, revision }) => {
     localStorage.clear();
     for (let id = 1; id <= 100; id += 1) localStorage.setItem(`shifahiya-lesson-${id}`, "10");
     localStorage.setItem("shifahiya-exams-v1", JSON.stringify({ final: { best: 114, attempts: 1 } }));
@@ -314,7 +337,11 @@ try {
     )));
     // A previously completed lesson must remain complete when the flow changes.
     localStorage.setItem("shifahiya-p2-lesson-105", "7");
-  }, audioCatalog);
+    localStorage.setItem("shifahiya-p2-session-2", JSON.stringify({
+      lessonId: 2, contentRevision: revision, flowVersion: 3, view: "practice",
+      index: 2, score: 2, mistakes: [], updatedAt: Date.now(),
+    }));
+  }, { catalog: audioCatalog, revision: part2LessonTwo.revision });
   await page.goto(`${origin}?course=2`, { waitUntil: "networkidle" });
   await hero.click();
   const p2Stage = (stage) => page.locator(`[data-part2-stage="${stage}"]`);
@@ -502,6 +529,10 @@ try {
     { revision: part2LessonOne.revision, score: p2Contexts.length, total: p2Contexts.length },
   ]);
   assert.equal(await page.evaluate(() => localStorage.getItem("shifahiya-p2-lesson-105")), "7");
+  await p2Stage("result").getByRole("button", { name: /Следующий урок/ }).click();
+  await p2Stage("context").waitFor();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("shifahiya-p2-session-2")).score), 2);
+  assert.equal(await p2Stage("context").locator(".prompt-card strong").textContent(), part2Questions(part2LessonTwo)[2].prompt);
   await page.getByRole("button", { name: "На главную", exact: true }).click();
   assert.match(await hero.innerText(), /Часть 2 · Урок 2\./);
   console.log("Вторая часть: два круга каждой пятёрки, перевод в обе стороны, чтение, аудио, контекст в конце и возобновление проверены.");
@@ -658,6 +689,12 @@ try {
   });
   if (damaged) failures.push(`нечитаемых глифов на экране: ${damaged}`);
 
+  // Completing an earlier lesson must not restart the next unfinished paper.
+  await page.evaluate(() => {
+    localStorage.setItem("shifahiya-p8-session-2", JSON.stringify({
+      lessonId: 2, view: "practice", index: 2, score: 2, mistakes: [], updatedAt: Date.now(),
+    }));
+  });
   await page.getByRole("button", { name: /Урок пройден/ }).click();
   await page.waitForSelector(".result-view", { timeout: 15_000 });
 
@@ -668,6 +705,21 @@ try {
   }));
   if (stored.score === null) failures.push("результат урока не сохранился");
   if (!stored.cards) failures.push("карточки восьмой части не попали в коробку повторения");
+
+  await page.getByRole("button", { name: /Следующий урок/ }).click();
+  const right = part8LessonTwo.words[2].russian;
+  await page.locator(".options").getByRole("button", { name: right, exact: true }).click();
+  await page.reload({ waitUntil: "networkidle" });
+  await openCourseParts();
+  await page.getByRole("tab", { name: /8 · Хадис/ }).click();
+  await list.getByRole("button", { name: /Продолжить/ }).click();
+  await page.locator(".feedback.good").waitFor();
+  assert.equal(await page.locator(".options button:enabled").count(), 0);
+  await page.locator(".feedback button").click();
+  const resumedPaper = await page.evaluate(() => JSON.parse(localStorage.getItem("shifahiya-p8-session-2")));
+  assert.equal(resumedPaper.index, 3);
+  assert.equal(resumedPaper.score, 3);
+  assert.equal(resumedPaper.answered, undefined);
 
   // A lesson that brings no new words has neither cards nor questions and is
   // its text: it must open on the reading step, not on an empty card screen.

@@ -65,6 +65,32 @@ test("the later save decides where an unfinished lesson stands", () => {
   assert.equal(mergeProgress(late, early).sessions[5].questionIndex, 40);
 });
 
+test("same-time saves keep a counted answer and advance across phase boundaries in either order", () => {
+  const answered = { option: "слово", correct: false };
+  const first = session();
+  const text = { lessonId: 5, updatedAt: 100, index: 0, score: 0, mistakes: [] };
+  const stages = [
+    { ...text, view: "learn", index: 4 },
+    { ...text, view: "practice" },
+    { ...text, view: "practice", answered, mistakes: ["term"] },
+    { ...text, view: "practice", index: 1, mistakes: ["term"] },
+    { ...text, view: "reading", mistakes: ["term"] },
+  ];
+  const attempts = {
+    sessions: [first, { ...first, answered, mistakes: ["term"] }],
+    part3Sessions: stages,
+    part11Sessions: stages,
+  };
+  for (const [key, saves] of Object.entries(attempts)) {
+    for (let i = 1; i < saves.length; i++) {
+      const before = progress({ [key]: { 5: saves[i - 1] } });
+      const after = progress({ [key]: { 5: saves[i] } });
+      assert.deepEqual(mergeProgress(before, after)[key][5], saves[i]);
+      assert.deepEqual(mergeProgress(after, before)[key][5], saves[i]);
+    }
+  }
+});
+
 test("a session without a timestamp loses to one that has it", () => {
   const old = progress({ sessions: { 5: session({ questionIndex: 90, updatedAt: undefined }) } });
   const fresh = progress({ sessions: { 5: session({ questionIndex: 3, updatedAt: 1 }) } });

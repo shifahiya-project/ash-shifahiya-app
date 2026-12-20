@@ -15,6 +15,21 @@ export type TextCourseProgress = {
   cards: Record<string, unknown>;
 };
 
+/** Choose a single saved position, including any answer awaiting feedback. */
+export function laterReadingSession(mine: ReadingCourseSession, theirs: ReadingCourseSession) {
+  // The index resets at each phase. Within a question the saved answer is
+  // further along than the unanswered screen, even when it earned no point.
+  const phases = { learn: 0, practice: 1, reading: 2 };
+  const rank = (session: ReadingCourseSession) => [
+    session.updatedAt ?? 0, phases[session.view], session.index, Number(!!session.answered), session.score,
+  ];
+  const [mineRank, theirsRank] = [rank(mine), rank(theirs)];
+  for (let i = 0; i < mineRank.length; i += 1) {
+    if (mineRank[i] !== theirsRank[i]) return mineRank[i] > theirsRank[i] ? mine : theirs;
+  }
+  return JSON.stringify(mine) >= JSON.stringify(theirs) ? mine : theirs;
+}
+
 /**
  * A card of a text course. The box it lives in is the same one every course
  * uses — one daily queue for the whole language — but the address says which

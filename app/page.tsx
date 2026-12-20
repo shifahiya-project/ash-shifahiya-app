@@ -97,9 +97,10 @@ import {
   type CardProgress,
   type Progress,
   type Part2Session,
+  type ReadingCourseSession,
   type SavedSession,
 } from "./progress-store";
-import { dueReadingIds, nextReadingProgress } from "./reading-review";
+import { dueReadingIds, nextReadingProgress, readingDate as localDate } from "./reading-review";
 import { signInWithGoogle, signOut, startSync, syncStore } from "./sync";
 
 type ReviewCard = {
@@ -131,20 +132,6 @@ function GoogleMark() {
       <path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1z" />
     </svg>
   );
-}
-
-function localDate(daysFromNow = 0) {
-  const date = new Date();
-  date.setHours(12, 0, 0, 0);
-  date.setDate(date.getDate() + daysFromNow);
-  // Read off the local calendar rather than through toISOString, which answers
-  // in UTC: at noon that is the same day for every offset from -11 to +12 and
-  // the day before for +13 and +14, so a learner in Samoa or Kiribati had every
-  // date in the course — streak, review, backup name — a day behind their own.
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
 }
 
 function streaks(activeDates: string[]) {
@@ -696,8 +683,9 @@ export default function Home() {
   const cardProgress = stored.cards;
   const learningStats = stored.stats;
   const listeningSeconds = listeningTimeSeconds(stored.listeningTime);
-  const listeningToday = useSyncExternalStore(subscribeListeningDay, listeningDaySnapshot, listeningDayServerSnapshot);
-  const audioReviewQueue = dueListeningReviews(listeningCatalog, stored.listeningReviews, stored.part2Listening, listeningToday || localDate());
+  // All daily queues must refresh together when a tab stays open overnight.
+  const today = useSyncExternalStore(subscribeListeningDay, listeningDaySnapshot, listeningDayServerSnapshot) || localDate();
+  const audioReviewQueue = dueListeningReviews(listeningCatalog, stored.listeningReviews, stored.part2Listening, today);
   const studiedAudio = listeningCatalog.filter((entry) => (entry.courseId ?? 1) >= 2).flatMap((entry) => {
     const record = resolveListeningReview(stored.listeningReviews[listeningReviewKey(entry.courseId ?? 1, entry.lessonId)],
       entry.courseId === 2 ? stored.part2Listening[entry.lessonId] : undefined);
@@ -720,7 +708,7 @@ export default function Home() {
     topicStore.getSnapshot,
     topicStore.getServerSnapshot,
   );
-  const topicsDue = dueCardCount(topicCards.cards, localDate());
+  const topicsDue = dueCardCount(topicCards.cards, today);
 
   const loadedLesson = openLessons[lessonId];
   const lesson = useMemo(() => loadedLesson
@@ -776,12 +764,11 @@ export default function Home() {
     [openLessons, openPart2, openPart3, openPart4, openPart5, openPart6, openPart7, openPart8, openPart9, openPart10, openPart11],
   );
   const dueCards = useMemo(() => {
-    const today = localDate();
     return reviewCatalog.filter((card) => {
       const progressItem = cardProgress[card.id];
       return progressItem && progressItem.nextReview <= today;
     });
-  }, [reviewCatalog, cardProgress]);
+  }, [reviewCatalog, cardProgress, today]);
   const savedReadings = stored.readings;
   const savedExams = stored.exams;
   const examSession = stored.examSession;
@@ -924,8 +911,8 @@ export default function Home() {
   // The texts are read on their own schedule, so today's reading is counted
   // apart from the cards and shown as its own line on the home screen.
   const dueReadings = useMemo(
-    () => visibleDueReadings(dueReadingIds(savedReadings, localDate())),
-    [savedReadings],
+    () => visibleDueReadings(dueReadingIds(savedReadings, today)),
+    [savedReadings, today],
   );
   const learnedCards = useMemo(
     () => Object.values(cardProgress).filter((item) => item.box > 0).length,
@@ -1449,7 +1436,9 @@ export default function Home() {
   }, [view]);
 
   const grammarRules = lesson?.grammar?.rules ?? [];
-  const progress = view === "p2-learn"
+  const progress = view === "review"
+    ? ((reviewIndex + Number(reviewRevealed)) / Math.max(reviewQueue.length, 1)) * 100
+    : view === "p2-learn"
     ? p2PlanStep ? ((2 * (p2PlanStep.groupStart - p2PlanStep.blockStart)
         + (p2Round - 1) * (p2PlanStep.groupEnd - p2PlanStep.groupStart)
         + stepIndex - p2PlanStep.groupStart) / (2 * (p2PlanStep.blockEnd - p2PlanStep.blockStart))) * 100 : 0
@@ -1738,7 +1727,6 @@ export default function Home() {
     setTextCourseId(courseId);
     setTextLesson(lesson);
     setTextMet(met);
-    setSelected(null);
     setRevealed(false);
     setStepOpen([]);
 
@@ -1755,10 +1743,13 @@ export default function Home() {
     // nothing to ask: the fourth course's glossary is cumulative, and deep in
     // a book a lesson can meet nothing new. Such a lesson is its text.
     const step = wordIndexes.length ? (parked?.view ?? "learn") : "reading";
+    const answered = step === "practice" ? parked?.answered : undefined;
+    setSelected(answered?.option ?? null);
+    setSelectedCorrect(answered?.correct);
     if (courseId === 3) {
       opening.saveSession({
         lessonId: id, view: step, index: parked?.index ?? 0,
-        score: parked?.score ?? 0, mistakes: parked?.mistakes ?? [], wordIndexes: [...wordIndexes],
+        score: parked?.score ?? 0, mistakes: parked?.mistakes ?? [], wordIndexes: [...wordIndexes], answered,
       });
     }
     setView(`text-${step}` as "text-learn" | "text-practice" | "text-reading");
@@ -1769,10 +1760,11 @@ export default function Home() {
     index: number,
     score = stepScore,
     mistakes = stepMistakes,
+    answered?: ReadingCourseSession["answered"],
   ) {
     if (!textLesson) return;
     textCourse.saveSession({
-      lessonId: textLesson.id, view, index, score, mistakes,
+      lessonId: textLesson.id, view, index, score, mistakes, answered,
       ...(textCourseId === 3 ? { wordIndexes: [...textWordIndexes] } : {}),
     });
   }
@@ -1811,24 +1803,27 @@ export default function Home() {
 
   function answerTextCourse(option: string) {
     if (!textTask || selected) return;
+    const correct = option === textTask.answer;
+    const score = stepScore + Number(correct);
+    const mistakes = correct ? stepMistakes : [...stepMistakes, textTask.prompt];
     setSelected(option);
-    if (option === textTask.answer) setStepScore((value) => value + 1);
-    else setStepMistakes((items) => [...items, textTask.prompt]);
+    setSelectedCorrect(correct);
+    setStepScore(score);
+    setStepMistakes(mistakes);
+    saveTextCourse("practice", stepIndex, score, mistakes, { option, correct });
   }
 
   function nextTextCourseTask() {
-    if (!textTask) return;
-    const score = stepScore;
-    const mistakes = stepMistakes;
+    if (!textTask || !selected) return;
     setSelected(null);
 
     if (stepIndex < textTasks.length - 1) {
       setStepIndex(stepIndex + 1);
-      saveTextCourse("practice", stepIndex + 1, score, mistakes);
+      saveTextCourse("practice", stepIndex + 1);
       return;
     }
     setStepOpen([]);
-    saveTextCourse("reading", 0, score, mistakes);
+    saveTextCourse("reading", 0);
     setView("text-reading");
   }
 
@@ -2601,7 +2596,7 @@ export default function Home() {
                       {listeningLeft && <p className="lesson-stage-status">Слова и задания пройдены · остались текст и аудио</p>}
                       {hasVisibleReading(item.id, readingByLesson) && !locked && (() => {
                         const read = savedReadings[item.id];
-                        const due = read && read.nextReview <= localDate();
+                        const due = read && read.nextReview <= today;
                         return (
                           <button className={`reading-link ${due ? "is-due" : ""}`} popoverTarget="main-menu" popoverTargetAction="hide" onClick={() => startReading(item.id)}>
                             ◫ Чтение
@@ -2727,7 +2722,7 @@ export default function Home() {
       {!["home", "result", "exam-result", "p2-result", "text-result"].includes(view) && (
         <div className="lesson-progress" aria-label="Прогресс урока">
           <button className="close" onClick={() => setView("home")} aria-label="Закрыть урок">×</button>
-          {parts.length > 1 && view !== "review" && view !== "reading" && (
+          {parts.length > 1 && (view === "learn" || view === "practice" || view === "grammar") && (
             <span className="part-badge">
               {grammarPart ? "Грамматика" : `Часть ${partIndex + 1} из ${parts.length}`}
             </span>
@@ -3157,7 +3152,7 @@ export default function Home() {
             {listeningHref(part2.id, 2) && !isLaterListeningComplete(part2.id, 2, stored) ? (
               <a className="primary result-listening" href={listeningHref(part2.id, 2)}>Текст и аудио <span>→</span></a>
             ) : part2Summaries.some((item) => item.id === part2.id + 1) && (
-              <button className="primary" onClick={() => startPart2(part2.id + 1, "start")}>
+              <button className="primary" onClick={() => startPart2(part2.id + 1)}>
                 Следующий урок <span>→</span>
               </button>
             )}
@@ -3212,7 +3207,7 @@ export default function Home() {
           <div className="options">
             {textOptions.map((option) => {
               const state = selected
-                ? option === textTask.answer ? "correct" : option === selected ? "wrong" : "dimmed"
+                ? option === textTask.answer ? "correct" : !selectedCorrect && option === selected ? "wrong" : "dimmed"
                 : "";
               return (
                 <button key={option} className={state} onClick={() => answerTextCourse(option)} disabled={!!selected}>
@@ -3223,9 +3218,9 @@ export default function Home() {
             })}
           </div>
           {selected && (
-            <div className={`feedback ${selected === textTask.answer ? "good" : "bad"}`}>
+            <div className={`feedback ${selectedCorrect ? "good" : "bad"}`}>
               <div>
-                <strong>{selected === textTask.answer ? "Верно!" : "Почти получилось"}</strong>
+                <strong>{selectedCorrect ? "Верно!" : "Почти получилось"}</strong>
                 <p>{textTask.explanation}</p>
               </div>
               <button className="primary" onClick={nextTextCourseTask}>
@@ -3310,7 +3305,7 @@ export default function Home() {
             {listeningHref(textLesson.id, textCourse.id) && !isLaterListeningComplete(textLesson.id, textCourse.id, stored) ? (
               <a className="primary result-listening" href={listeningHref(textLesson.id, textCourse.id)}>Текст и аудио <span>→</span></a>
             ) : textCourse.summaries.some((item) => item.id === textLesson.id + 1) && (
-              <button className="primary" onClick={() => startTextCourse(textCourse.id, textLesson.id + 1, "start")}>
+              <button className="primary" onClick={() => startTextCourse(textCourse.id, textLesson.id + 1)}>
                 Следующий урок <span>→</span>
               </button>
             )}

@@ -236,3 +236,55 @@ test("returning to a cached course page refreshes marks saved in the player", ()
   assert.deepEqual(progressStore.getSnapshot().listening, listening);
   unsubscribe();
 });
+
+test("other tabs refresh lesson, card and exam progress without scheduling another sync", (t) => {
+  freshStorage();
+  progressStore.replaceAll(normalizeProgress({}));
+  const sources = [];
+  t.after(progressStore.subscribe((source) => sources.push(source)));
+  function externalWrite(key, value) {
+    window.localStorage.setItem(key, JSON.stringify(value));
+    const event = new Event("storage");
+    Object.defineProperty(event, "key", { value: key });
+    events.dispatchEvent(event);
+  }
+  const original = progressStore.getSnapshot();
+  externalWrite("shifahiya-theme-v1", "dark");
+  externalWrite("shifahiya-listening-active-v1", { position: 10 });
+  assert.equal(progressStore.getSnapshot(), original);
+
+  const card = { box: 1, nextReview: "2026-12-21", lastReviewed: "2026-12-20", correct: 1, wrong: 0 };
+  const cards = { "lesson-1-deck-0-word-0-ar-ru": card };
+  externalWrite(CARD_PROGRESS_KEY, cards);
+  assert.deepEqual(progressStore.getSnapshot().cards, cards);
+  externalWrite("shifahiya-lesson-1", 12);
+  assert.equal(progressStore.getSnapshot().scores[1], 12);
+  externalWrite("shifahiya-lesson-total-1", 15);
+  assert.equal(progressStore.getSnapshot().scoreTotals[1], 15);
+  externalWrite("shifahiya-p11-session-2", { lessonId: 2, view: "reading", index: 0, score: 1, mistakes: [] });
+  assert.equal(progressStore.getSnapshot().part11Sessions[2].view, "reading");
+  externalWrite(EXAM_SESSION_KEY, PAPER);
+  assert.deepEqual(progressStore.getSnapshot().examSession, PAPER);
+  assert.deepEqual(sources, Array(5).fill("course-tab"));
+
+  progressStore.updateCards((items) => ({ ...items, "lesson-1-deck-0-word-0-ru-ar": card }));
+  assert.equal(sources.at(-1), "local");
+  assert.equal(Object.keys(progressStore.getSnapshot().cards).length, 2);
+});
+
+test("the first exam pass uses the learner's calendar and survives a retake", (t) => {
+  const zone = process.env.TZ;
+  t.after(() => {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  });
+  process.env.TZ = "Europe/Moscow";
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-20T22:00:00Z") });
+  freshStorage();
+  progressStore.replaceAll(normalizeProgress({}));
+  progressStore.finishExam("final", 90, true);
+  assert.equal(progressStore.getSnapshot().exams.final.passedAt, "2026-12-21");
+  t.mock.timers.tick(86400000);
+  progressStore.finishExam("final", 95, true);
+  assert.deepEqual(progressStore.getSnapshot().exams.final, { best: 95, attempts: 2, passedAt: "2026-12-21" });
+});
