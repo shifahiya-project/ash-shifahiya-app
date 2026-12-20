@@ -12,6 +12,7 @@ import type {
   ReadingProgress,
   SavedSession,
 } from "./progress-store";
+import { laterReadingSession } from "./text-course-access.ts";
 import { normalizeListeningProgress } from "./listening-progress.ts";
 import { mergeListeningReviews, normalizeListeningReviews } from "./listening-review.ts";
 import { mergeListeningTime, normalizeListeningTime } from "./listening-time.ts";
@@ -91,15 +92,19 @@ function mergeCards(mine: Record<string, CardProgress>, theirs: Record<string, C
 function laterSession(mine: SavedSession, theirs: SavedSession) {
   const rank = (session: SavedSession) => [
     session.updatedAt ?? 0,
-    session.partIndex,
+    session.partIndex ?? 0,
+    Number(session.view === "practice"),
     session.questionIndex,
     session.deckIndex,
+    session.round,
+    session.cardIndex,
+    Number(!!session.answered),
   ];
   const [mineRank, theirsRank] = [rank(mine), rank(theirs)];
   for (let i = 0; i < mineRank.length; i += 1) {
     if (mineRank[i] !== theirsRank[i]) return mineRank[i] > theirsRank[i] ? mine : theirs;
   }
-  return mine;
+  return JSON.stringify(mine) >= JSON.stringify(theirs) ? mine : theirs;
 }
 
 function mergeSessions(mine: Record<number, SavedSession>, theirs: Record<number, SavedSession>) {
@@ -182,20 +187,6 @@ function laterExamSession(mine: ExamSession | null, theirs: ExamSession | null) 
   if (!mine) return theirs ?? null;
   if (!theirs) return mine;
   const rank = (session: ExamSession) => [session.updatedAt ?? 0, session.index];
-  const [mineRank, theirsRank] = [rank(mine), rank(theirs)];
-  for (let i = 0; i < mineRank.length; i += 1) {
-    if (mineRank[i] !== theirsRank[i]) return mineRank[i] > theirsRank[i] ? mine : theirs;
-  }
-  return mine;
-}
-
-/**
- * A lesson of the reading courses is a position too: the later save is where
- * the learner is. Both courses run a lesson the same way, so one rule settles
- * either of them.
- */
-function laterReadingSession(mine: ReadingCourseSession, theirs: ReadingCourseSession) {
-  const rank = (session: ReadingCourseSession) => [session.updatedAt ?? 0, session.index];
   const [mineRank, theirsRank] = [rank(mine), rank(theirs)];
   for (let i = 0; i < mineRank.length; i += 1) {
     if (mineRank[i] !== theirsRank[i]) return mineRank[i] > theirsRank[i] ? mine : theirs;

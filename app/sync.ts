@@ -212,7 +212,9 @@ export function startSync() {
   const queue = () => {
     if (state.status === "signed-in" && !reconciling) schedulePush();
   };
-  progressStore.subscribe(queue);
+  progressStore.subscribe((source) => {
+    if (source !== "course-tab") queue();
+  });
   // A podcast watched is progress too, and it has to reach the other device
   // before tomorrow, or the streak breaks on a day that was not missed.
   podcastStore.subscribe(queue);

@@ -8,7 +8,7 @@ import { createListeningPlayback } from '../public/text-and-audio/playback.js';
 
 const root = resolve('.static-site'), base = '/ash-shifahiya-app/';
 const playback = createListeningPlayback();
-const key = playback.KEY, study = playback.studyKey(1, 87), reading = playback.studyKey(2, 11);
+const study = playback.studyKey(1, 87), reading = playback.studyKey(2, 11);
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');

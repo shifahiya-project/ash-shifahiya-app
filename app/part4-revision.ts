@@ -1,4 +1,5 @@
 import { PART4_REVISION } from "../content/part4/revision.ts";
+import { laterReadingSession } from "./text-course-access.ts";
 import type { Progress, ReadingCourseSession } from "./progress-store.ts";
 
 /** Lesson numbers only identify a lesson within one edition of the book. */
@@ -50,17 +51,6 @@ export function normalizePart4Revisions(value: unknown): Part4Revisions {
   }));
 }
 
-function laterSession(mine: ReadingCourseSession, theirs: ReadingCourseSession) {
-  const phases = { learn: 0, practice: 1, reading: 2 };
-  const rank = (session: ReadingCourseSession) => [session.updatedAt ?? 0,
-    phases[session.view], session.index, session.score];
-  const [ours, yours] = [rank(mine), rank(theirs)];
-  for (let i = 0; i < ours.length; i += 1) {
-    if (ours[i] !== yours[i]) return ours[i] > yours[i] ? mine : theirs;
-  }
-  return JSON.stringify(mine) >= JSON.stringify(theirs) ? mine : theirs;
-}
-
 /** Merge each edition independently; a denominator travels with its winning score. */
 export function mergePart4Revisions(mine: unknown, theirs: unknown): Part4Revisions {
   const ours = normalizePart4Revisions(mine);
@@ -83,7 +73,7 @@ export function mergePart4Revisions(mine: unknown, theirs: unknown): Part4Revisi
     const sessions: Record<number, ReadingCourseSession> = { ...a.sessions };
     for (const [id, session] of Object.entries(b.sessions)) {
       const key = Number(id);
-      sessions[key] = sessions[key] ? laterSession(sessions[key], session) : session;
+      sessions[key] = sessions[key] ? laterReadingSession(sessions[key], session) : session;
     }
     return [revision, { scores, sessions, totals }];
   }));

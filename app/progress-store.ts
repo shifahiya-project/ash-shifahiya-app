@@ -10,6 +10,7 @@ import { part9Summaries } from "../content/part9/manifest.ts";
 import { part10Summaries } from "../content/part10/manifest.ts";
 import { part11Summaries } from "../content/part11/manifest.ts";
 import { GRAMMAR_ENABLED } from "./features.ts";
+import { readingDate as localDate } from "./reading-review.ts";
 import { LISTENING_PROGRESS_KEY, PART2_LISTENING_PROGRESS_KEY, normalizeListeningProgress, type ListeningProgress } from "./listening-progress.ts";
 import { LISTENING_REVIEW_PROGRESS_KEY, normalizeListeningReviews, type ListeningReviewMap } from "./listening-review.ts";
 import { LISTENING_TIME_KEY, normalizeListeningTime, mergeListeningTime, type ListeningTime } from "./listening-time.ts";
@@ -58,6 +59,8 @@ export type ReadingCourseSession = {
   glossaryDate?: string;
   /** Freeze a third-course attempt using stable raw vocabulary positions. */
   wordIndexes?: number[];
+  /** The current answer is already included in its phase's score. */
+  answered?: { option: string; correct: boolean };
   score: number;
   mistakes: string[];
   updatedAt?: number;
@@ -80,8 +83,6 @@ export type Part2Session = Omit<ReadingCourseSession, "view"> & {
   vocabularyScore?: number;
   /** Context questions already answered in a session from the old sequence. */
   contextIndex?: number;
-  /** The current answer is already included in its phase's score. */
-  answered?: { option: string; correct: boolean };
 };
 export type Part3Session = ReadingCourseSession;
 export type Part4Session = ReadingCourseSession;
@@ -272,7 +273,8 @@ const EMPTY: Progress = {
 // useSyncExternalStore rather than by copying into state on mount: the server
 // renders the empty snapshot, hydration matches it, and the stored values
 // arrive in the same pass React does for any external store.
-const listeners = new Set<() => void>();
+type ProgressListener = (source: "local" | "course-tab") => void;
+const listeners = new Set<ProgressListener>();
 let snapshot: Progress | null = null;
 
 function read<T>(key: string, fallback: T): T {
@@ -455,15 +457,25 @@ function readProgress(): Progress {
   };
 }
 
-function publish() {
+function publish(source: "local" | "course-tab" = "local") {
   snapshot = null;
-  for (const listener of listeners) listener();
+  for (const listener of listeners) listener(source);
 }
 
-function refreshExternalListening(event: StorageEvent) {
-  if (event.key === null || event.key === LISTENING_PROGRESS_KEY || event.key === PART2_LISTENING_PROGRESS_KEY
-    || event.key === LISTENING_REVIEW_PROGRESS_KEY || event.key === LISTENING_TIME_KEY
-    || event.key === PART4_REVISIONS_KEY) publish();
+const courseKeys = new Set([
+  ACTIVE_SESSION_KEY, CARD_PROGRESS_KEY, READING_PROGRESS_KEY, LEARNING_STATS_KEY,
+  EXAM_RESULTS_KEY, EXAM_SESSION_KEY, PART2_RESULTS_KEY, PART4_REVISIONS_KEY,
+]);
+const lessonKey = /^shifahiya-(?:(?:p(?:[2-9]|10|11)-)?(?:lesson|session)|lesson-total|grammar)-\d+$/;
+
+function refreshExternalProgress(event: StorageEvent) {
+  if (event.storageArea && event.storageArea !== window.localStorage) return;
+  const key = event.key;
+  // The standalone player relies on the course to sync its changes. Other
+  // course tabs already schedule their own sync, but our snapshot is stale.
+  if (key === null || key === LISTENING_PROGRESS_KEY || key === PART2_LISTENING_PROGRESS_KEY
+    || key === LISTENING_REVIEW_PROGRESS_KEY || key === LISTENING_TIME_KEY) publish();
+  else if (courseKeys.has(key) || lessonKey.test(key)) publish("course-tab");
 }
 
 function refreshRestoredPage(event: PageTransitionEvent) {
@@ -471,16 +483,16 @@ function refreshRestoredPage(event: PageTransitionEvent) {
 }
 
 export const progressStore = {
-  subscribe(listener: () => void) {
+  subscribe(listener: ProgressListener) {
     if (listeners.size === 0) {
-      window.addEventListener("storage", refreshExternalListening);
+      window.addEventListener("storage", refreshExternalProgress);
       window.addEventListener("pageshow", refreshRestoredPage);
     }
     listeners.add(listener);
     return () => {
       listeners.delete(listener);
       if (listeners.size === 0) {
-        window.removeEventListener("storage", refreshExternalListening);
+        window.removeEventListener("storage", refreshExternalProgress);
         window.removeEventListener("pageshow", refreshRestoredPage);
       }
     };
@@ -714,7 +726,7 @@ export const progressStore = {
     const result: ExamResult = {
       best: Math.max(score, stored?.best ?? 0),
       attempts: (stored?.attempts ?? 0) + 1,
-      passedAt: stored?.passedAt ?? (passed ? new Date().toISOString().slice(0, 10) : undefined),
+      passedAt: stored?.passedAt ?? (passed ? localDate() : undefined),
     };
     const exams = { ...progressStore.getSnapshot().exams, [examId]: result };
     window.localStorage.setItem(EXAM_RESULTS_KEY, JSON.stringify(exams));

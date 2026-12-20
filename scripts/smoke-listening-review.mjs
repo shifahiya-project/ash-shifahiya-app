@@ -228,7 +228,7 @@ try {
   const backupDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Сохранить копию', exact: true }).click();
   const backup = JSON.parse(await readFile(await (await backupDownload).path(), 'utf8'));
-  assert.equal(backup.version, 6);
+  assert.equal(backup.version, 7);
   assert.deepEqual(backup.listeningTime, await times());
   assert.equal(backup.listeningReviews['2:11'].repeatedOn.length, 2);
   await page.evaluate(() => localStorage.clear());
@@ -253,7 +253,7 @@ try {
   delete version4.listeningTime;
   await restore(version4);
   assert.deepEqual(await times(), backup.listeningTime);
-  console.log('Version 6 round trip and legacy versions 1–3 preserve the review history');
+  console.log('Version 7 round trip and legacy versions 1–4 preserve the review history');
 
   await setDay('2026-10-29');
   await openPlayer();
