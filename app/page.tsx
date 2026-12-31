@@ -706,7 +706,8 @@ export default function Home() {
   const learningStats = stored.stats;
   const listeningSeconds = listeningTimeSeconds(stored.listeningTime);
   // All daily queues must refresh together when a tab stays open overnight.
-  const today = useSyncExternalStore(subscribeListeningDay, listeningDaySnapshot, listeningDayServerSnapshot) || localDate();
+  const clientDay = useSyncExternalStore(subscribeListeningDay, listeningDaySnapshot, listeningDayServerSnapshot);
+  const today = clientDay || localDate();
   const audioReviewQueue = dueListeningReviews(listeningCatalog, stored.listeningReviews, stored.part2Listening, today);
   const studiedAudio = listeningCatalog.filter((entry) => (entry.courseId ?? 1) >= 2).flatMap((entry) => {
     const record = resolveListeningReview(stored.listeningReviews[listeningReviewKey(entry.courseId ?? 1, entry.lessonId)],
@@ -784,7 +785,7 @@ export default function Home() {
     ],
     [openLessons, openPart2, openPart3, openPart4, openPart5, openPart6, openPart7, openPart8, openPart9, openPart10, openPart11],
   );
-  const holidayReview = isHolidayWordReview(today);
+  const holidayReview = isHolidayWordReview(clientDay);
   const dueCards = useMemo(() => dueWordCards(reviewCatalog, cardProgress, today), [reviewCatalog, cardProgress, today]);
   // Another tab can finish a holiday card while this session is open.
   const activeReviewIndex = holidayReview && screen === "review"
