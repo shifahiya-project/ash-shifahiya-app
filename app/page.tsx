@@ -102,6 +102,7 @@ import {
 } from "./progress-store";
 import { dueReadingIds, nextReadingProgress, readingDate as localDate } from "./reading-review";
 import { signInWithGoogle, signOut, startSync, syncStore } from "./sync";
+import { dueWordCards, firstWordStudy, isHolidayWordReview } from "./word-review";
 
 type ReviewCard = {
   id: string;
@@ -427,12 +428,13 @@ function lessonIdsInProgress(progress: Record<string, CardProgress>) {
 
 const MASTERED_BOX = REVIEW_INTERVALS.length - 1;
 
-function nextCardProgress(previous: CardProgress | undefined, remembered: boolean): CardProgress {
+function nextCardProgress(previous: CardProgress | undefined, remembered: boolean, now = new Date()): CardProgress {
   const box = remembered ? Math.min((previous?.box ?? 0) + 1, MASTERED_BOX) : 0;
   return {
+    ...previous,
     box,
-    nextReview: localDate(REVIEW_INTERVALS[box]),
-    lastReviewed: localDate(),
+    nextReview: localDate(REVIEW_INTERVALS[box], now),
+    lastReviewed: localDate(0, now),
     correct: (previous?.correct ?? 0) + (remembered ? 1 : 0),
     wrong: (previous?.wrong ?? 0) + (remembered ? 0 : 1),
   };
@@ -445,12 +447,31 @@ function nextCardProgress(previous: CardProgress | undefined, remembered: boolea
  */
 function masteredCardProgress(previous: CardProgress | undefined): CardProgress {
   return {
+    ...previous,
     box: MASTERED_BOX,
     nextReview: localDate(REVIEW_INTERVALS[MASTERED_BOX]),
     lastReviewed: localDate(),
     correct: (previous?.correct ?? 0) + 1,
     wrong: previous?.wrong ?? 0,
   };
+}
+
+function studyWord(forwardId: string, reverseId: string, remembered: boolean) {
+  const now = new Date();
+  const today = localDate(0, now);
+  progressStore.updateCards((items) => {
+    const forward = items[forwardId];
+    const reverse = items[reverseId];
+    const studiedOn = forward ? firstWordStudy(forward, reverse) : today;
+    return {
+      ...items,
+      [forwardId]: {
+        ...nextCardProgress(forward, remembered, now),
+        ...(studiedOn ? { studiedOn } : {}),
+      },
+      [reverseId]: reverse ?? { box: 0, nextReview: today, lastReviewed: "", correct: 0, wrong: 0 },
+    };
+  });
 }
 
 /** Both halves of a word: the card asked in Arabic and the one asked in Russian. */
@@ -559,7 +580,7 @@ const initialCourse = (): 1 | 2 | TextCourseId => {
 const initialServerCourse = () => 1 as const;
 
 export default function Home() {
-  const [view, setView] = useState<
+  const [screen, setView] = useState<
     | "home" | "learn" | "practice" | "grammar" | "reading" | "review" | "result"
     | "exam" | "exam-result"
     | "p2-learn" | "p2-vocabulary" | "p2-practice" | "p2-reading" | "p2-listening" | "p2-result"
@@ -584,7 +605,8 @@ export default function Home() {
   const [mistakes, setMistakes] = useState<string[]>([]);
   const [reviewQueue, setReviewQueue] = useState<ReviewCard[]>([]);
   const [reviewIndex, setReviewIndex] = useState(0);
-  const [reviewRevealed, setReviewRevealed] = useState(false);
+  const [reviewDay, setReviewDay] = useState("");
+  const [revealedReviewId, setRevealedReviewId] = useState<string>();
   const [backupMessage, setBackupMessage] = useState("");
   const [openLessons, setOpenLessons] = useState<Record<number, Lesson>>({});
   const [openPart2, setOpenPart2] = useState<Record<number, Part2Lesson>>({});
@@ -724,7 +746,6 @@ export default function Home() {
   const activeQuestions = (grammarPart ? lesson?.grammar?.questions : lesson?.questions) ?? [];
   const currentQuestion = activeQuestions[questionIndex];
   const currentRule = lesson?.grammar?.rules[ruleIndex];
-  const currentReviewCard = reviewQueue[reviewIndex];
 
   const mergeLessons = useCallback((loaded: Lesson[]) => {
     setOpenLessons((items) => ({
@@ -763,12 +784,16 @@ export default function Home() {
     ],
     [openLessons, openPart2, openPart3, openPart4, openPart5, openPart6, openPart7, openPart8, openPart9, openPart10, openPart11],
   );
-  const dueCards = useMemo(() => {
-    return reviewCatalog.filter((card) => {
-      const progressItem = cardProgress[card.id];
-      return progressItem && progressItem.nextReview <= today;
-    });
-  }, [reviewCatalog, cardProgress, today]);
+  const holidayReview = isHolidayWordReview(today);
+  const dueCards = useMemo(() => dueWordCards(reviewCatalog, cardProgress, today), [reviewCatalog, cardProgress, today]);
+  // Another tab can finish a holiday card while this session is open.
+  const activeReviewIndex = holidayReview && screen === "review"
+    ? reviewQueue.findIndex((card, index) => index >= reviewIndex && cardProgress[card.id]?.holidayReviewedOn !== today)
+    : reviewIndex;
+  const currentReviewCard = reviewQueue[activeReviewIndex];
+  const reviewRevealed = currentReviewCard !== undefined && currentReviewCard.id === revealedReviewId;
+  const holidayDayChanged = reviewDay !== today && (holidayReview || isHolidayWordReview(reviewDay));
+  const view = screen === "review" && (!currentReviewCard || holidayDayChanged) ? "home" : screen;
   const savedReadings = stored.readings;
   const savedExams = stored.exams;
   const examSession = stored.examSession;
@@ -1437,7 +1462,7 @@ export default function Home() {
 
   const grammarRules = lesson?.grammar?.rules ?? [];
   const progress = view === "review"
-    ? ((reviewIndex + Number(reviewRevealed)) / Math.max(reviewQueue.length, 1)) * 100
+    ? ((activeReviewIndex + Number(reviewRevealed)) / Math.max(reviewQueue.length, 1)) * 100
     : view === "p2-learn"
     ? p2PlanStep ? ((2 * (p2PlanStep.groupStart - p2PlanStep.blockStart)
         + (p2Round - 1) * (p2PlanStep.groupEnd - p2PlanStep.groupStart)
@@ -1538,17 +1563,7 @@ export default function Home() {
     if (!lesson) return;
     const forwardId = wordCardId(lesson.id, deckIndex, cardIndex, "ar-ru");
     const reverseId = wordCardId(lesson.id, deckIndex, cardIndex, "ru-ar");
-    progressStore.updateCards((items) => ({
-      ...items,
-      [forwardId]: nextCardProgress(items[forwardId], remembered),
-      [reverseId]: items[reverseId] ?? {
-        box: 0,
-        nextReview: localDate(),
-        lastReviewed: "",
-        correct: 0,
-        wrong: 0,
-      },
-    }));
+    studyWord(forwardId, reverseId, remembered);
     nextCard();
   }
 
@@ -1639,13 +1654,7 @@ export default function Home() {
     if (!part2) return;
     const forward = part2CardId(part2.id, p2Words[stepIndex].reviewIndex ?? stepIndex, "ar-ru");
     const reverse = part2CardId(part2.id, p2Words[stepIndex].reviewIndex ?? stepIndex, "ru-ar");
-    progressStore.updateCards((items) => ({
-      ...items,
-      [forward]: nextCardProgress(items[forward], remembered),
-      [reverse]: items[reverse] ?? {
-        box: 0, nextReview: localDate(), lastReviewed: "", correct: 0, wrong: 0,
-      },
-    }));
+    studyWord(forward, reverse, remembered);
     advancePart2Words();
   }
 
@@ -1778,17 +1787,7 @@ export default function Home() {
     const reviewIndex = word.reviewIndex ?? wordIndex;
     const forward = textCourse.cardId(reviewLesson, reviewIndex, "ar-ru");
     const reverse = textCourse.cardId(reviewLesson, reviewIndex, "ru-ar");
-    progressStore.updateCards((items) => ({
-      ...items,
-      [forward]: nextCardProgress(items[forward], remembered),
-      [reverse]: items[reverse] ?? {
-        box: 0,
-        nextReview: localDate(),
-        lastReviewed: "",
-        correct: 0,
-        wrong: 0,
-      },
-    }));
+    studyWord(forward, reverse, remembered);
 
     setRevealed(false);
     if (stepIndex < textWords.length - 1) {
@@ -1887,43 +1886,49 @@ export default function Home() {
       return;
     }
     setReviewQueue(shuffle(dueCards));
+    setReviewDay(today);
     setReviewIndex(0);
-    setReviewRevealed(false);
+    setRevealedReviewId(undefined);
     setView("review");
   }
 
   function rateReviewCard(remembered: boolean) {
-    if (!currentReviewCard) return;
+    if (!currentReviewCard || view !== "review") return;
     progressStore.updateCards((items) => ({
       ...items,
-      [currentReviewCard.id]: nextCardProgress(items[currentReviewCard.id], remembered),
+      [currentReviewCard.id]: {
+        ...nextCardProgress(items[currentReviewCard.id], remembered),
+        ...(holidayReview ? { holidayReviewedOn: today } : {}),
+      },
     }));
-    if (!remembered) {
+    const retry = !remembered && !holidayReview;
+    if (retry) {
       setReviewQueue((items) => [...items, currentReviewCard]);
     }
-    if (reviewIndex < reviewQueue.length - 1 || !remembered) {
-      setReviewIndex((value) => value + 1);
-      setReviewRevealed(false);
-    } else {
-      setView("home");
-      setBackupMessage("Повторение на сегодня завершено.");
-    }
+    advanceDailyReview(reviewQueue.length + Number(retry));
   }
 
   function masterReviewCard() {
-    if (!currentReviewCard) return;
+    if (!currentReviewCard || view !== "review") return;
     const ids = bothDirections(currentReviewCard.id);
     progressStore.updateCards((items) => ({
       ...items,
-      ...Object.fromEntries(ids.map((id) => [id, masteredCardProgress(items[id])])),
+      ...Object.fromEntries(ids.map((id) => [id, {
+        ...masteredCardProgress(items[id]),
+        ...(holidayReview && id === currentReviewCard.id ? { holidayReviewedOn: today } : {}),
+      }])),
     }));
     // The reverse direction is retired too, so it must not be left waiting
     // further down today's queue.
-    const queue = reviewQueue.filter((card, index) => index <= reviewIndex || !ids.includes(card.id));
+    const queue = reviewQueue.filter((card, index) => index <= activeReviewIndex || !ids.includes(card.id));
     setReviewQueue(queue);
-    if (reviewIndex < queue.length - 1) {
-      setReviewIndex((value) => value + 1);
-      setReviewRevealed(false);
+    advanceDailyReview(queue.length);
+  }
+
+  function advanceDailyReview(queueLength: number) {
+    if (activeReviewIndex < queueLength - 1) {
+      setReviewIndex(activeReviewIndex + 1);
+      setRevealedReviewId(undefined);
     } else {
       setView("home");
       setBackupMessage("Повторение на сегодня завершено.");
@@ -2762,7 +2767,7 @@ export default function Home() {
               : view === "grammar"
                 ? `Правило ${ruleIndex + 1}/${grammarRules.length}`
                 : view === "review"
-                  ? `${Math.min(reviewIndex + 1, reviewQueue.length)}/${reviewQueue.length}`
+                  ? `${Math.min(activeReviewIndex + 1, reviewQueue.length)}/${reviewQueue.length}`
                   : `${questionIndex - (part?.questionStart ?? 0) + 1}/${(part?.questionEnd ?? 0) - (part?.questionStart ?? 0)}`}
           </span>
         </div>
@@ -2779,7 +2784,9 @@ export default function Home() {
               <span className="daily-icon">◷</span>
               <div>
                 <strong>{dueCards.length ? `${plural(dueCards.length, "карточка", "карточки", "карточек")} на сегодня` : "Всё повторено на сегодня"}</strong>
-                <small>{dueCards.length ? `Около ${Math.max(1, Math.ceil(dueCards.length / 4))} мин · трудные формы вернутся в очередь` : `${plural(learnedCards, "направление", "направления", "направлений")} уже в памяти`}</small>
+                <small>{holidayReview ? "Каникулы до 10 января · только вчерашние слова, по одному разу"
+                  : dueCards.length ? `Около ${Math.max(1, Math.ceil(dueCards.length / 4))} мин · трудные формы вернутся в очередь`
+                    : `${plural(learnedCards, "направление", "направления", "направлений")} уже в памяти`}</small>
               </div>
             </div>
             <button className="primary" onClick={startDailyReview} disabled={!dueCards.length}>
@@ -3410,7 +3417,7 @@ export default function Home() {
           </article>
           <div className={`study-actions ${reviewRevealed ? "three" : ""}`}>
             {!reviewRevealed ? (
-              <button className="primary wide" onClick={() => setReviewRevealed(true)}>Показать ответ</button>
+              <button className="primary wide" onClick={() => setRevealedReviewId(currentReviewCard.id)}>Показать ответ</button>
             ) : (
               <>
                 <button className="secondary" onClick={() => rateReviewCard(false)}>Не вспомнил</button>

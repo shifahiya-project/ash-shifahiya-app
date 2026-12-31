@@ -100,6 +100,8 @@ export type CardProgress = {
   lastReviewed: string;
   correct: number;
   wrong: number;
+  studiedOn?: string;
+  holidayReviewedOn?: string;
 };
 
 /**
