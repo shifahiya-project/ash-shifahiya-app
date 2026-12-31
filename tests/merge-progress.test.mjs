@@ -58,6 +58,19 @@ test("cards only one side has are kept", () => {
   assert.equal(merged.cards.b.box, 3);
 });
 
+test("word study and holiday review dates survive sync with a newer card schedule", () => {
+  const laptop = progress({ cards: { a: card({
+    studiedOn: "2026-12-31", holidayReviewedOn: "2027-01-01",
+    lastReviewed: "2027-01-01",
+  }) } });
+  const phone = progress({ cards: { a: card({ studiedOn: "2027-01-01", lastReviewed: "2027-01-11", box: 2 }) } });
+  const merged = mergeProgress(laptop, phone);
+  assert.deepEqual(merged.cards.a, {
+    ...phone.cards.a, studiedOn: "2026-12-31", holidayReviewedOn: "2027-01-01",
+  });
+  assert.deepEqual(mergeProgress(phone, laptop), merged);
+});
+
 test("the later save decides where an unfinished lesson stands", () => {
   const early = progress({ sessions: { 5: session({ questionIndex: 2, updatedAt: 100 }) } });
   const late = progress({ sessions: { 5: session({ questionIndex: 40, updatedAt: 200 }) } });

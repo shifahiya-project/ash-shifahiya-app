@@ -78,7 +78,17 @@ function mergeCards(mine: Record<string, CardProgress>, theirs: Record<string, C
   const merged: Record<string, CardProgress> = { ...mine };
   for (const [id, card] of Object.entries(theirs)) {
     const existing = merged[id];
-    merged[id] = existing ? laterCard(existing, card) : card;
+    if (!existing) {
+      merged[id] = card;
+      continue;
+    }
+    const studiedOn = [existing.studiedOn, card.studiedOn].filter(Boolean).sort()[0];
+    const holidayReviewedOn = [existing.holidayReviewedOn, card.holidayReviewedOn].filter(Boolean).sort().at(-1);
+    merged[id] = {
+      ...laterCard(existing, card),
+      ...(studiedOn ? { studiedOn } : {}),
+      ...(holidayReviewedOn ? { holidayReviewedOn } : {}),
+    };
   }
   return merged;
 }
